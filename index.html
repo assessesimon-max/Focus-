@@ -1,0 +1,1648 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#080A10">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Focus Cracker">
+  <meta name="description" content="Focus Cracker Pro Ultimate - Système de Maîtrise Académique & Deep Work Engine">
+  <title>Focus Cracker Pro Ultimate</title>
+
+  <!-- PWA Manifest intégré -->
+  <link rel="manifest" href='data:application/manifest+json,{"name":"Focus Cracker Pro Ultimate","short_name":"Focus Cracker","start_url":".","display":"standalone","background_color":"#080A10","theme_color":"#6366F1","icons":[{"src":"https://placehold.co/192x192/6366F1/FFFFFF?text=FC","sizes":"192x192","type":"image/png"}]}'>
+
+  <!-- Polices Google: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#080A10',
+            ivory: '#F8FAFC',
+            indigoAcc: '#6366F1',
+            emeraldAcc: '#10B981',
+            cyanAcc: '#06B6D4',
+            amberAcc: '#F59E0B',
+            violetAcc: '#8B5CF6',
+            roseAcc: '#F43F5E',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    * { -webkit-tap-highlight-color: transparent; }
+
+    /* Dark Mode: Midnight Obsidian */
+    html.dark body {
+      background-color: #080A10;
+      color: #F1F5F9;
+      background-image:
+        radial-gradient(circle at 10% 6%, rgba(99, 102, 241, 0.12), transparent 34%),
+        radial-gradient(circle at 88% 12%, rgba(6, 182, 212, 0.08), transparent 30%),
+        radial-gradient(circle at 50% 96%, rgba(16, 185, 129, 0.07), transparent 36%);
+      background-attachment: fixed;
+    }
+
+    /* Light Mode: Ivory Studio */
+    html:not(.dark) body {
+      background-color: #F4F6FA;
+      color: #0F172A;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(99, 102, 241, 0.07), transparent 35%),
+        radial-gradient(circle at 88% 15%, rgba(16, 185, 129, 0.06), transparent 30%);
+      background-attachment: fixed;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      overscroll-behavior-y: none;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Glass Cards */
+    .glass {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    html.dark .glass {
+      background: rgba(15, 18, 28, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 8px 32px -4px rgba(0, 0, 0, 0.45);
+    }
+
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.92);
+      border-top: 1px solid rgba(15, 23, 42, 0.08);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+    html.dark .glass-nav {
+      background: rgba(10, 12, 19, 0.88);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    @media (min-width: 1024px) {
+      .glass-sidebar {
+        background: rgba(255, 255, 255, 0.94);
+        border-right: 1px solid rgba(15, 23, 42, 0.08);
+        backdrop-filter: blur(18px);
+      }
+      html.dark .glass-sidebar {
+        background: rgba(10, 12, 19, 0.88);
+        border-right: 1px solid rgba(255, 255, 255, 0.08);
+      }
+    }
+
+    .surface-input {
+      background-color: #F1F5F9;
+      border: 1px solid #CBD5E1;
+      color: #0F172A;
+    }
+    html.dark .surface-input {
+      background-color: #0B0E17;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #F8FAFC;
+    }
+
+    .tab-view { display: none; animation: fadeInUp 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
+    .tab-view.active { display: block; }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .nav-btn.active { color: #6366F1; }
+    html.dark .nav-btn.active { color: #10B981; }
+
+    .nav-btn-desktop.active {
+      background: linear-gradient(90deg, rgba(99, 102, 241, 0.14), rgba(16, 185, 129, 0.06));
+      color: #4F46E5;
+      border-color: rgba(99, 102, 241, 0.35);
+    }
+    html.dark .nav-btn-desktop.active {
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.16), rgba(99, 102, 241, 0.08));
+      color: #10B981;
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+
+    .ring-transition { transition: stroke-dashoffset 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 14px; height: 14px; border-radius: 9999px;
+      background: #6366F1; cursor: pointer;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col lg:flex-row">
+
+  <!-- ================= SIDEBAR DESKTOP ================= -->
+  <aside class="hidden lg:flex lg:flex-col lg:w-64 lg:fixed lg:inset-y-0 glass-sidebar z-40 p-5 justify-between">
+    <div>
+      <div class="flex items-center gap-3 mb-8 px-1">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigoAcc via-violetAcc to-cyanAcc flex items-center justify-center shadow-lg shadow-indigoAcc/25 shrink-0">
+          <i data-lucide="zap" class="w-5 h-5 text-white"></i>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <h1 class="font-extrabold text-sm tracking-tight">Focus Cracker</h1>
+          </div>
+          <p class="text-[10px] font-bold uppercase tracking-wider text-indigoAcc dark:text-emeraldAcc">Pro Ultimate</p>
+        </div>
+      </div>
+
+      <nav class="space-y-1.5">
+        <button onclick="switchTab('home')" id="dnav-home" class="nav-btn-desktop active w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-500 dark:text-slate-400 border border-transparent hover:bg-slate-100 dark:hover:bg-white/5 transition">
+          <i data-lucide="layout-dashboard" class="w-4 h-4"></i> Accueil & Objectifs
+        </button>
+        <button onclick="switchTab('timer')" id="dnav-timer" class="nav-btn-desktop w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-500 dark:text-slate-400 border border-transparent hover:bg-slate-100 dark:hover:bg-white/5 transition">
+          <i data-lucide="timer" class="w-4 h-4"></i> Chrono & Focus
+        </button>
+        <button onclick="switchTab('subjects')" id="dnav-subjects" class="nav-btn-desktop w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-500 dark:text-slate-400 border border-transparent hover:bg-slate-100 dark:hover:bg-white/5 transition">
+          <i data-lucide="book-open-check" class="w-4 h-4"></i> Matières & Démos
+        </button>
+        <button onclick="switchTab('stats')" id="dnav-stats" class="nav-btn-desktop w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-500 dark:text-slate-400 border border-transparent hover:bg-slate-100 dark:hover:bg-white/5 transition">
+          <i data-lucide="bar-chart-3" class="w-4 h-4"></i> Statistiques
+        </button>
+        <button onclick="switchTab('journal')" id="dnav-journal" class="nav-btn-desktop w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-slate-500 dark:text-slate-400 border border-transparent hover:bg-slate-100 dark:hover:bg-white/5 transition">
+          <i data-lucide="notebook-pen" class="w-4 h-4"></i> Journal & Réglages
+        </button>
+      </nav>
+    </div>
+
+    <div class="glass rounded-2xl p-3.5 space-y-2.5">
+      <div class="flex items-center justify-between">
+        <span class="text-[11px] text-slate-500 dark:text-slate-400">Série active</span>
+        <span class="text-xs font-bold text-amberAcc flex items-center gap-1"><i data-lucide="flame" class="w-3.5 h-3.5"></i> <span id="desktop-streak">0j</span></span>
+      </div>
+      <button onclick="toggleTheme()" class="w-full py-2 rounded-xl surface-input text-xs font-semibold flex items-center justify-center gap-2 hover:opacity-90 transition">
+        <i data-lucide="sun" class="w-3.5 h-3.5 hidden dark:inline text-amberAcc"></i>
+        <i data-lucide="moon" class="w-3.5 h-3.5 inline dark:hidden text-indigoAcc"></i>
+        <span class="theme-label">Mode Clair</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ================= MAIN WRAPPER ================= -->
+  <div class="flex-1 lg:pl-64 pb-24 lg:pb-10">
+
+    <!-- Top Header -->
+    <header class="sticky top-0 z-30 glass border-b border-slate-200/80 dark:border-white/5 px-4 py-3 flex items-center justify-between lg:px-8">
+      <div class="flex items-center gap-2.5 lg:hidden">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-indigoAcc to-cyanAcc flex items-center justify-center shrink-0">
+          <i data-lucide="zap" class="w-4 h-4 text-white"></i>
+        </div>
+        <div>
+          <h1 class="text-sm font-extrabold leading-none">Focus Cracker <span class="text-[9px] font-bold bg-indigoAcc/15 text-indigoAcc dark:text-emeraldAcc px-1.5 py-0.5 rounded ml-1">PRO</span></h1>
+          <p id="header-date-mobile" class="text-[10px] text-slate-500 dark:text-slate-400 capitalize mt-0.5"></p>
+        </div>
+      </div>
+
+      <div class="hidden lg:flex items-center gap-3">
+        <h2 id="desktop-page-title" class="text-base font-bold">Système de Maîtrise Académique</h2>
+        <span id="header-date-desktop" class="text-xs text-slate-500 dark:text-slate-400 capitalize px-2.5 py-1 rounded-full bg-slate-100 dark:bg-white/5"></span>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <div class="flex items-center gap-1.5 bg-amberAcc/15 border border-amberAcc/25 px-2.5 py-1 rounded-full">
+          <i data-lucide="flame" class="w-3.5 h-3.5 text-amberAcc"></i>
+          <span id="header-streak" class="text-xs font-bold font-mono text-amberAcc">0j</span>
+        </div>
+        <button onclick="toggleTheme()" title="Changer de thème" class="w-8 h-8 rounded-full glass flex items-center justify-center hover:scale-105 active:scale-95 transition">
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:inline text-amberAcc"></i>
+          <i data-lucide="moon" class="w-4 h-4 inline dark:hidden text-indigoAcc"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-6xl mx-auto px-4 pt-5 space-y-5 lg:px-8">
+
+      <!-- ==================== TAB 1: ACCUEIL & OBJECTIFS ==================== -->
+      <section id="tab-home" class="tab-view active space-y-5">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="md:col-span-2 glass rounded-2xl p-5 relative overflow-hidden">
+            <div class="absolute -right-10 -top-10 w-44 h-44 bg-indigoAcc/15 blur-3xl rounded-full pointer-events-none"></div>
+            <p id="greeting-text" class="text-xs font-bold text-indigoAcc dark:text-emeraldAcc uppercase tracking-wider mb-1">Bonsoir</p>
+            <h2 class="text-xl sm:text-2xl font-extrabold">Focus Cracker <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigoAcc to-emeraldAcc">Pro Ultimate</span></h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 max-w-lg">Maîtrise chaque chapitre, surveille ton temps réel de concentration et bats tes records en Topologie, Algèbre, Probabilités, Physique, Python et Russe.</p>
+            <div class="mt-4 flex flex-wrap items-center gap-2.5">
+              <button onclick="switchTab('timer')" class="bg-gradient-to-r from-indigoAcc to-emeraldAcc text-white font-bold text-xs px-4 py-2.5 rounded-xl flex items-center gap-2 shadow-lg shadow-indigoAcc/20 active:scale-95 transition">
+                <i data-lucide="play" class="w-4 h-4 fill-current"></i> Lancer une session Focus
+              </button>
+              <button onclick="openModal('modal-targets')" class="glass text-xs font-semibold px-3.5 py-2.5 rounded-xl flex items-center gap-1.5 hover:opacity-90 transition">
+                <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i> Objectifs temps
+              </button>
+            </div>
+          </div>
+
+          <!-- Discipline Score -->
+          <div class="glass rounded-2xl p-5 flex items-center justify-between gap-4">
+            <div>
+              <p class="text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Score de Discipline</p>
+              <p id="home-discipline-score" class="text-3xl font-extrabold font-mono mt-1">88%</p>
+              <p id="home-discipline-label" class="text-[11px] text-emeraldAcc mt-1 flex items-center gap-1 font-semibold">
+                <i data-lucide="trending-up" class="w-3.5 h-3.5"></i> Excellent rythme
+              </p>
+            </div>
+            <div class="relative w-20 h-20 shrink-0">
+              <svg class="w-20 h-20 -rotate-90" viewBox="0 0 80 80">
+                <circle cx="40" cy="40" r="32" stroke="currentColor" class="text-slate-200 dark:text-white/10" stroke-width="8" fill="none"/>
+                <circle id="discipline-ring" cx="40" cy="40" r="32" stroke="#10B981" stroke-width="8" stroke-linecap="round" fill="none" stroke-dasharray="201" stroke-dashoffset="24" class="ring-transition"/>
+              </svg>
+              <div class="absolute inset-0 flex items-center justify-center">
+                <i data-lucide="shield-check" class="w-5 h-5 text-emeraldAcc"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Daily & Weekly Progress Rings -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="glass rounded-2xl p-4 flex items-center gap-4">
+            <div class="relative w-24 h-24 shrink-0">
+              <svg class="w-24 h-24 -rotate-90" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="40" stroke="currentColor" class="text-slate-200 dark:text-white/10" stroke-width="9" fill="none"/>
+                <circle id="daily-gross-ring" cx="50" cy="50" r="40" stroke="rgba(99,102,241,0.45)" stroke-width="9" stroke-linecap="round" fill="none" stroke-dasharray="251.2" stroke-dashoffset="251.2" class="ring-transition"/>
+                <circle id="daily-net-ring" cx="50" cy="50" r="40" stroke="#10B981" stroke-width="9" stroke-linecap="round" fill="none" stroke-dasharray="251.2" stroke-dashoffset="251.2" class="ring-transition"/>
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center">
+                <span id="daily-pct-text" class="text-base font-bold font-mono">0%</span>
+                <span class="text-[9px] text-slate-500 dark:text-slate-400 font-semibold">NET</span>
+              </div>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between">
+                <h3 class="text-sm font-bold">Objectif Quotidien</h3>
+                <span id="daily-target-badge" class="text-[11px] font-mono font-semibold text-indigoAcc bg-indigoAcc/15 px-2 py-0.5 rounded-full">10h</span>
+              </div>
+              <div class="mt-2 space-y-1 text-xs">
+                <div class="flex justify-between"><span class="text-slate-500 dark:text-slate-400">Focus Réel (Net)</span><span id="home-daily-net" class="font-mono font-bold text-emeraldAcc">0h 00m</span></div>
+                <div class="flex justify-between"><span class="text-slate-500 dark:text-slate-400">Temps Total</span><span id="home-daily-gross" class="font-mono">0h 00m</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass rounded-2xl p-4 flex items-center gap-4">
+            <div class="relative w-24 h-24 shrink-0">
+              <svg class="w-24 h-24 -rotate-90" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="40" stroke="currentColor" class="text-slate-200 dark:text-white/10" stroke-width="9" fill="none"/>
+                <circle id="weekly-gross-ring" cx="50" cy="50" r="40" stroke="rgba(139,92,246,0.45)" stroke-width="9" stroke-linecap="round" fill="none" stroke-dasharray="251.2" stroke-dashoffset="251.2" class="ring-transition"/>
+                <circle id="weekly-net-ring" cx="50" cy="50" r="40" stroke="#6366F1" stroke-width="9" stroke-linecap="round" fill="none" stroke-dasharray="251.2" stroke-dashoffset="251.2" class="ring-transition"/>
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center">
+                <span id="weekly-pct-text" class="text-base font-bold font-mono">0%</span>
+                <span class="text-[9px] text-slate-500 dark:text-slate-400 font-semibold">NET</span>
+              </div>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between">
+                <h3 class="text-sm font-bold">Objectif Hebdo</h3>
+                <span id="weekly-target-badge" class="text-[11px] font-mono font-semibold text-violetAcc bg-violetAcc/15 px-2 py-0.5 rounded-full">60h</span>
+              </div>
+              <div class="mt-2 space-y-1 text-xs">
+                <div class="flex justify-between"><span class="text-slate-500 dark:text-slate-400">Focus Réel (Net)</span><span id="home-weekly-net" class="font-mono font-bold text-indigoAcc">0h 00m</span></div>
+                <div class="flex justify-between"><span class="text-slate-500 dark:text-slate-400">Temps Total</span><span id="home-weekly-gross" class="font-mono">0h 00m</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mini Stats -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="glass rounded-xl p-3.5">
+            <p class="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-semibold">Chapitres (Auj.)</p>
+            <p id="summary-chapters-today" class="text-lg font-bold font-mono mt-1">0</p>
+          </div>
+          <div class="glass rounded-xl p-3.5">
+            <p class="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-semibold">Démos maîtrisées</p>
+            <p id="summary-proofs-total" class="text-lg font-bold font-mono text-emeraldAcc mt-1">0</p>
+          </div>
+          <div class="glass rounded-xl p-3.5">
+            <p class="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-semibold">Sessions (7j)</p>
+            <p id="summary-sessions-7d" class="text-lg font-bold font-mono text-indigoAcc mt-1">0</p>
+          </div>
+          <div class="glass rounded-xl p-3.5">
+            <p class="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-semibold">Ratio Focus (7j)</p>
+            <p id="summary-focus-7d" class="text-lg font-bold font-mono text-amberAcc mt-1">0%</p>
+          </div>
+        </div>
+
+        <!-- Priority Tasks & Weekly Goals -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="glass rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold flex items-center gap-2"><i data-lucide="check-square" class="w-4 h-4 text-emeraldAcc"></i> Priorités du jour</h3>
+              <span id="daily-tasks-count" class="text-[11px] font-mono text-slate-500 dark:text-slate-400">0/0</span>
+            </div>
+            <div id="daily-tasks-list" class="space-y-2 max-h-60 overflow-y-auto no-scrollbar"></div>
+            <div class="flex flex-col sm:flex-row gap-2 pt-1">
+              <input id="task-input" type="text" placeholder="Ex: Revoir le théorème de Jordan..." class="flex-1 surface-input rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-emeraldAcc">
+              <div class="flex gap-2">
+                <select id="task-subject" class="surface-input rounded-xl px-2 py-2 text-[11px] max-w-[140px] focus:outline-none"></select>
+                <button onclick="addDailyTask()" class="bg-emeraldAcc text-white font-bold text-xs px-3.5 py-2 rounded-xl hover:opacity-90 active:scale-95 transition">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold flex items-center gap-2"><i data-lucide="target" class="w-4 h-4 text-indigoAcc"></i> Jalons de la semaine</h3>
+              <span id="weekly-goals-count" class="text-[11px] font-mono text-indigoAcc font-bold">0%</span>
+            </div>
+            <div class="w-full h-1.5 bg-slate-200 dark:bg-white/10 rounded-full overflow-hidden">
+              <div id="weekly-goals-bar" class="h-full bg-gradient-to-r from-indigoAcc to-violetAcc rounded-full transition-all duration-300" style="width:0%"></div>
+            </div>
+            <div id="weekly-goals-list" class="space-y-2 max-h-52 overflow-y-auto no-scrollbar"></div>
+            <div class="flex gap-2 pt-1">
+              <input id="wgoal-input" type="text" placeholder="Ex: Maîtriser l'alphabet cyrillique..." class="flex-1 surface-input rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-indigoAcc">
+              <button onclick="addWeeklyGoal()" class="bg-indigoAcc text-white font-bold text-xs px-3.5 py-2 rounded-xl hover:opacity-90 active:scale-95 transition">+</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Upcoming Exams -->
+        <div class="glass rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold flex items-center gap-2"><i data-lucide="calendar-clock" class="w-4 h-4 text-roseAcc"></i> Compte à rebours d'Examens</h3>
+            <button onclick="openModal('modal-exam')" class="text-xs font-bold text-indigoAcc hover:underline">+ Ajouter</button>
+          </div>
+          <div id="home-exams-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: CHRONO & FOCUS STUDIO ==================== -->
+      <section id="tab-timer" class="tab-view space-y-5">
+        <div class="grid grid-cols-1 lg:grid-cols-5 gap-5">
+          <div class="lg:col-span-3 glass rounded-3xl p-5 sm:p-6 space-y-5">
+            <!-- 4 Modes -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 surface-input p-1 rounded-xl gap-1">
+              <button onclick="setTimerMode('free')" id="tmode-free" class="py-2 text-[11px] font-bold rounded-lg bg-indigoAcc text-white transition">Libre</button>
+              <button onclick="setTimerMode('pomo25')" id="tmode-pomo25" class="py-2 text-[11px] font-bold rounded-lg text-slate-500 dark:text-slate-400 transition">Pomo 25/5</button>
+              <button onclick="setTimerMode('pomo50')" id="tmode-pomo50" class="py-2 text-[11px] font-bold rounded-lg text-slate-500 dark:text-slate-400 transition">Pomo 50/10</button>
+              <button onclick="setTimerMode('deep90')" id="tmode-deep90" class="py-2 text-[11px] font-bold rounded-lg text-slate-500 dark:text-slate-400 transition">Deep 90/20</button>
+            </div>
+
+            <!-- Radial SVG Timer -->
+            <div class="flex flex-col items-center justify-center py-2">
+              <div class="relative w-60 h-60 flex items-center justify-center">
+                <svg class="w-60 h-60 -rotate-90" viewBox="0 0 240 240">
+                  <circle cx="120" cy="120" r="106" stroke="currentColor" class="text-slate-200 dark:text-white/10" stroke-width="10" fill="none"/>
+                  <circle id="timer-progress-ring" cx="120" cy="120" r="106" stroke="#10B981" stroke-width="10" stroke-linecap="round" fill="none" stroke-dasharray="666" stroke-dashoffset="0" class="ring-transition"/>
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                  <span id="timer-phase-badge" class="text-[10px] uppercase tracking-widest font-bold px-2.5 py-0.5 rounded-full bg-slate-200/70 dark:bg-white/10 mb-2">Prêt</span>
+                  <div id="timer-display" class="text-4xl sm:text-5xl font-bold font-mono tracking-tight tabular-nums">00:00:00</div>
+                  <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-2">Net: <span id="timer-net-live" class="font-mono text-emeraldAcc font-bold">00:00:00</span></p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Strip -->
+            <div class="grid grid-cols-3 gap-2 pt-2 border-t border-slate-200 dark:border-white/10 text-center">
+              <div class="surface-input rounded-xl py-2.5">
+                <p class="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-semibold">Total Brut</p>
+                <p id="timer-gross-live" class="text-xs font-mono font-bold mt-0.5">00:00:00</p>
+              </div>
+              <div class="surface-input rounded-xl py-2.5">
+                <p class="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-semibold">Qualité</p>
+                <p id="timer-quality-live" class="text-xs font-mono font-bold text-emeraldAcc mt-0.5">100%</p>
+              </div>
+              <div class="surface-input rounded-xl py-2.5">
+                <p class="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-semibold">Distractions</p>
+                <p id="timer-dist-live" class="text-xs font-mono font-bold text-amberAcc mt-0.5">0</p>
+              </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="flex items-center gap-3">
+              <button id="btn-timer-toggle" onclick="toggleTimer()" class="flex-1 py-3.5 rounded-xl bg-emeraldAcc hover:opacity-95 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-emeraldAcc/20 active:scale-95 transition">
+                <i data-lucide="play" class="w-4 h-4 fill-current"></i> Démarrer
+              </button>
+              <button id="btn-timer-finish" onclick="openFinishSessionModal()" disabled class="px-5 py-3.5 rounded-xl bg-indigoAcc/15 border border-indigoAcc/35 text-indigoAcc font-bold text-sm disabled:opacity-35 active:scale-95 transition">
+                Terminer
+              </button>
+            </div>
+
+            <!-- Distractions -->
+            <div class="surface-input border-amberAcc/30 rounded-2xl p-3.5 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-amberAcc flex items-center gap-1.5"><i data-lucide="alert-circle" class="w-3.5 h-3.5"></i> Signaler une distraction</span>
+                <span class="text-[10px] text-slate-500 dark:text-slate-400">-2% qualité</span>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                <button onclick="logDistraction('Téléphone')" class="py-2 rounded-lg glass hover:border-amberAcc text-[11px] font-semibold active:scale-95 transition">Téléphone</button>
+                <button onclick="logDistraction('Pensées')" class="py-2 rounded-lg glass hover:border-amberAcc text-[11px] font-semibold active:scale-95 transition">Pensées</button>
+                <button onclick="logDistraction('Environnement')" class="py-2 rounded-lg glass hover:border-amberAcc text-[11px] font-semibold active:scale-95 transition">Environnement</button>
+                <button onclick="logDistraction('Fatigue')" class="py-2 rounded-lg glass hover:border-amberAcc text-[11px] font-semibold active:scale-95 transition">Fatigue</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pre-Session Config & Web Audio Soundscapes -->
+          <div class="lg:col-span-2 space-y-4">
+            <div class="glass rounded-2xl p-5 space-y-3.5">
+              <h3 class="text-sm font-bold flex items-center gap-2"><i data-lucide="settings-2" class="w-4 h-4 text-indigoAcc"></i> Paramètres de session</h3>
+              <div>
+                <label class="block text-[11px] text-slate-500 dark:text-slate-400 mb-1">Matière</label>
+                <select id="timer-subject" class="w-full surface-input rounded-xl px-3 py-2.5 text-xs focus:outline-none focus:border-indigoAcc"></select>
+              </div>
+              <div>
+                <label class="block text-[11px] text-slate-500 dark:text-slate-400 mb-1">Chapitre / Sujet précis</label>
+                <input id="timer-chapter" type="text" placeholder="Ex: Tenseur d'inertie" class="w-full surface-input rounded-xl px-3 py-2.5 text-xs focus:outline-none focus:border-indigoAcc">
+              </div>
+              <div>
+                <label class="block text-[11px] text-slate-500 dark:text-slate-400 mb-1">Objectif de la session</label>
+                <input id="timer-goal" type="text" placeholder="Ex: Finir 4 exos de diagonalisation" class="w-full surface-input rounded-xl px-3 py-2.5 text-xs focus:outline-none focus:border-indigoAcc">
+              </div>
+            </div>
+
+            <!-- Ambient Sound -->
+            <div class="glass rounded-2xl p-5 space-y-3">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h3 class="text-sm font-bold flex items-center gap-2"><i data-lucide="headphones" class="w-4 h-4 text-emeraldAcc"></i> Ambiances Sonores</h3>
+                  <p class="text-[10px] text-slate-500 dark:text-slate-400">Synthèse Web Audio 100% hors-ligne</p>
+                </div>
+                <span id="audio-status" class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-slate-200 dark:bg-white/10">OFF</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <button onclick="setAmbientSound('off')" id="snd-off" class="py-2 rounded-xl border border-indigoAcc bg-indigoAcc/15 text-indigoAcc text-xs font-bold">Silence</button>
+                <button onclick="setAmbientSound('rain')" id="snd-rain" class="py-2 rounded-xl surface-input text-xs font-semibold">Pluie douce</button>
+                <button onclick="setAmbientSound('brown')" id="snd-brown" class="py-2 rounded-xl surface-input text-xs font-semibold">Bruit brun</button>
+                <button onclick="setAmbientSound('alpha')" id="snd-alpha" class="py-2 rounded-xl surface-input text-xs font-semibold">Ondes Alpha</button>
+              </div>
+              <div class="flex items-center gap-3 pt-1">
+                <i data-lucide="volume-2" class="w-4 h-4 text-slate-500"></i>
+                <input id="audio-vol" type="range" min="0" max="1" step="0.05" value="0.25" oninput="updateAmbientVolume(this.value)" class="w-full h-1.5 bg-slate-200 dark:bg-white/10 rounded-lg appearance-none">
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: MATIÈRES, CHAPITRES & DÉMOS ==================== -->
+      <section id="tab-subjects" class="tab-view space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-bold">Matières & Maîtrise</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Clique sur une matière pour ouvrir ses chapitres et son carnet de démonstrations</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <div class="flex surface-input p-1 rounded-xl gap-1">
+              <button onclick="setSubjectFilter('all')" id="sf-all" class="px-2.5 py-1 rounded-lg bg-indigoAcc text-white text-[11px] font-bold">Toutes</button>
+              <button onclick="setSubjectFilter('Université')" id="sf-uni" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold text-slate-500 dark:text-slate-400">Université</button>
+              <button onclick="setSubjectFilter('Personnel')" id="sf-perso" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold text-slate-500 dark:text-slate-400">Personnel</button>
+            </div>
+            <button onclick="openSubjectModal()" class="bg-emeraldAcc text-white font-bold text-xs px-3 py-2 rounded-xl flex items-center gap-1 active:scale-95 transition">
+              <i data-lucide="plus" class="w-4 h-4"></i> Ajouter
+            </button>
+          </div>
+        </div>
+
+        <div id="subjects-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+      </section>
+
+      <!-- ==================== TAB 4: STATISTIQUES AVANCÉES ==================== -->
+      <section id="tab-stats" class="tab-view space-y-5">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <div>
+            <h2 class="text-lg font-bold">Statistiques Avancées</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Graphiques dynamiques synchronisés avec le thème Clair / Sombre</p>
+          </div>
+        </div>
+
+        <!-- Insights -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="glass rounded-2xl p-4 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-indigoAcc/15 flex items-center justify-center text-indigoAcc shrink-0"><i data-lucide="clock" class="w-5 h-5"></i></div>
+            <div>
+              <p class="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-semibold">Meilleure plage</p>
+              <p id="insight-peak-hour" class="text-sm font-bold">--</p>
+            </div>
+          </div>
+          <div class="glass rounded-2xl p-4 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-emeraldAcc/15 flex items-center justify-center text-emeraldAcc shrink-0"><i data-lucide="award" class="w-5 h-5"></i></div>
+            <div>
+              <p class="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-semibold">Matière #1</p>
+              <p id="insight-top-subject" class="text-sm font-bold truncate max-w-[160px]">--</p>
+            </div>
+          </div>
+          <div class="glass rounded-2xl p-4 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-amberAcc/15 flex items-center justify-center text-amberAcc shrink-0"><i data-lucide="zap" class="w-5 h-5"></i></div>
+            <div>
+              <p class="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-semibold">Ratio Focus Global</p>
+              <p id="insight-focus-ratio" class="text-sm font-bold font-mono text-emeraldAcc">0%</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5 Charts -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="glass rounded-2xl p-4">
+            <h3 class="text-xs font-bold mb-1">Heures Réelles vs Totales (7 jours)</h3>
+            <div class="h-56 w-full"><canvas id="chartBarGrossNet"></canvas></div>
+          </div>
+          <div class="glass rounded-2xl p-4">
+            <h3 class="text-xs font-bold mb-1">Répartition du temps par Matière</h3>
+            <div class="h-56 w-full flex items-center justify-center"><canvas id="chartDoughnutSubject"></canvas></div>
+          </div>
+          <div class="glass rounded-2xl p-4 lg:col-span-2">
+            <h3 class="text-xs font-bold mb-1">Évolution du Focus (%) & Heures Nettes (14 jours)</h3>
+            <div class="h-56 w-full"><canvas id="chartLineTrend"></canvas></div>
+          </div>
+          <div class="glass rounded-2xl p-4">
+            <h3 class="text-xs font-bold mb-1">Équilibre & Niveau de Maîtrise (Radar)</h3>
+            <div class="h-60 w-full"><canvas id="chartRadarBalance"></canvas></div>
+          </div>
+          <div class="glass rounded-2xl p-4">
+            <h3 class="text-xs font-bold mb-1">Types de Distractions (Polaire)</h3>
+            <div class="h-60 w-full"><canvas id="chartPolarDist"></canvas></div>
+          </div>
+        </div>
+
+        <!-- 12-week Heatmap -->
+        <div class="glass rounded-2xl p-4">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-xs font-bold">Heatmap d'activité (12 semaines)</h3>
+            <div class="flex items-center gap-1 text-[9px] text-slate-500">
+              <span>Moins</span>
+              <span class="w-3 h-3 rounded-sm bg-slate-200 dark:bg-white/10"></span>
+              <span class="w-3 h-3 rounded-sm bg-emeraldAcc/30"></span>
+              <span class="w-3 h-3 rounded-sm bg-emeraldAcc/60"></span>
+              <span class="w-3 h-3 rounded-sm bg-emeraldAcc"></span>
+              <span>Plus</span>
+            </div>
+          </div>
+          <div id="heatmap-container" class="grid grid-flow-col grid-rows-7 gap-1.5 overflow-x-auto pb-1 no-scrollbar"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 5: JOURNAL & PARAMÈTRES ==================== -->
+      <section id="tab-journal" class="tab-view space-y-5">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <!-- Journal Quotidien -->
+          <div class="lg:col-span-2 glass rounded-2xl p-5 space-y-4">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <h2 class="text-base font-bold flex items-center gap-2"><i data-lucide="notebook-pen" class="w-4 h-4 text-emeraldAcc"></i> Journal Quotidien</h2>
+              <input id="journal-date" type="date" onchange="loadJournalEntry()" class="surface-input rounded-xl px-3 py-1.5 text-xs">
+            </div>
+            <div class="grid grid-cols-3 gap-2 text-center surface-input rounded-xl p-3">
+              <div><p class="text-[10px] text-slate-500 dark:text-slate-400">Net</p><p id="j-snap-hours" class="text-sm font-mono font-bold text-emeraldAcc">0h 00m</p></div>
+              <div><p class="text-[10px] text-slate-500 dark:text-slate-400">Focus</p><p id="j-snap-focus" class="text-sm font-mono font-bold text-indigoAcc">0%</p></div>
+              <div><p class="text-[10px] text-slate-500 dark:text-slate-400">Sessions</p><p id="j-snap-sessions" class="text-sm font-mono font-bold">0</p></div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold mb-1.5">Humeur</label>
+                <div class="grid grid-cols-5 gap-1.5">
+                  <button type="button" onclick="setJournalMood(1)" data-mood="1" class="mood-btn py-2 rounded-xl surface-input text-base">😫</button>
+                  <button type="button" onclick="setJournalMood(2)" data-mood="2" class="mood-btn py-2 rounded-xl surface-input text-base">😕</button>
+                  <button type="button" onclick="setJournalMood(3)" data-mood="3" class="mood-btn py-2 rounded-xl surface-input text-base">😐</button>
+                  <button type="button" onclick="setJournalMood(4)" data-mood="4" class="mood-btn py-2 rounded-xl surface-input text-base">🙂</button>
+                  <button type="button" onclick="setJournalMood(5)" data-mood="5" class="mood-btn py-2 rounded-xl surface-input text-base">🔥</button>
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1.5">Niveau d'énergie: <span id="j-energy-val" class="text-indigoAcc font-mono">8/10</span></label>
+                <input id="j-energy" type="range" min="1" max="10" value="8" oninput="document.getElementById('j-energy-val').textContent=this.value+'/10'" class="w-full h-2 bg-slate-200 dark:bg-white/10 rounded-lg appearance-none mt-2.5">
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Comment s'est passée ma journée ?</label>
+              <textarea id="j-reflection" rows="2" class="w-full surface-input rounded-xl p-3 text-xs focus:outline-none focus:border-emeraldAcc"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Ce que j'ai retenu aujourd'hui</label>
+              <textarea id="j-learned" rows="2" class="w-full surface-input rounded-xl p-3 text-xs focus:outline-none focus:border-indigoAcc"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Journal d'erreurs & points à corriger</label>
+              <textarea id="j-mistakes" rows="2" class="w-full surface-input rounded-xl p-3 text-xs focus:outline-none focus:border-roseAcc"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1">Objectifs pour demain</label>
+              <input id="j-next-priority" type="text" class="w-full surface-input rounded-xl px-3 py-2.5 text-xs focus:outline-none focus:border-amberAcc">
+            </div>
+            <button onclick="saveJournalEntry()" class="w-full py-3 rounded-xl bg-emeraldAcc text-white font-bold text-xs active:scale-95 transition">Sauvegarder le journal</button>
+          </div>
+
+          <!-- Settings + Android Studio Guide -->
+          <div class="space-y-4">
+            <div class="glass rounded-2xl p-5 space-y-3">
+              <h3 class="text-sm font-bold flex items-center gap-2"><i data-lucide="settings" class="w-4 h-4 text-indigoAcc"></i> Paramètres</h3>
+              <button onclick="toggleTheme()" class="w-full py-2.5 rounded-xl surface-input text-xs font-bold flex items-center justify-center gap-2">
+                <i data-lucide="sun" class="w-4 h-4 hidden dark:inline text-amberAcc"></i>
+                <i data-lucide="moon" class="w-4 h-4 inline dark:hidden text-indigoAcc"></i>
+                <span class="theme-label">Mode Clair</span>
+              </button>
+              <button onclick="openModal('modal-targets')" class="w-full py-2.5 rounded-xl surface-input text-xs font-semibold">Objectifs quotidien / hebdo</button>
+              <div class="grid grid-cols-2 gap-2">
+                <button onclick="exportData()" class="py-2.5 rounded-xl bg-indigoAcc/15 text-indigoAcc text-xs font-bold">Export JSON</button>
+                <label class="py-2.5 rounded-xl bg-emeraldAcc/15 text-emeraldAcc text-xs font-bold text-center cursor-pointer">
+                  Import JSON
+                  <input type="file" accept=".json" onchange="importData(event)" class="hidden">
+                </label>
+              </div>
+              <button onclick="resetDemoData()" class="w-full py-2.5 rounded-xl bg-roseAcc/10 text-roseAcc text-xs font-bold">Réinitialiser démo</button>
+            </div>
+
+            <!-- Guide Android Studio / APK -->
+            <div class="glass rounded-2xl p-5 space-y-2.5 border border-emeraldAcc/30">
+              <h3 class="text-sm font-bold flex items-center gap-2 text-emeraldAcc"><i data-lucide="smartphone" class="w-4 h-4"></i> Guide Android Studio / APK</h3>
+              <p class="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">Pour compiler <strong>Focus Cracker Pro Ultimate</strong> en vrai fichier <code>.apk</code> installable :</p>
+              <ol class="text-[11px] text-slate-600 dark:text-slate-300 space-y-1.5 list-decimal list-inside">
+                <li><strong>Via Capacitor (recommandé) :</strong> place ce fichier dans un dossier <code>www/index.html</code>, puis lance :<br><code class="text-[10px] bg-slate-200 dark:bg-black/40 px-1.5 py-0.5 rounded block mt-1">npm init -y && npm i @capacitor/core @capacitor/cli @capacitor/android<br>npx cap init "Focus Cracker" com.focus.cracker<br>npx cap add android && npx cap open android</code></li>
+                <li>Dans <strong>Android Studio</strong>, clique sur <em>Build → Build Bundle(s)/APK(s) → Build APK(s)</em>.</li>
+                <li><strong>Option rapide :</strong> héberge ce fichier sur GitHub Pages/Vercel et fais <em>Ajouter à l'écran d'accueil</em>.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <!-- Session History -->
+        <div class="glass rounded-2xl p-5 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <h3 class="text-sm font-bold">Historique complet des sessions</h3>
+            <select id="history-filter" onchange="renderHistory()" class="surface-input rounded-xl px-3 py-2 text-xs"></select>
+          </div>
+          <div id="history-list" class="space-y-2.5 max-h-96 overflow-y-auto no-scrollbar"></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ================= MOBILE BOTTOM NAVIGATION ================= -->
+  <nav class="lg:hidden glass-nav fixed bottom-0 inset-x-0 z-40 px-2 py-2 flex items-center justify-around">
+    <button onclick="switchTab('home')" id="mnav-home" class="nav-btn active flex flex-col items-center gap-0.5 text-slate-500 dark:text-slate-400 px-2 py-1">
+      <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+      <span class="text-[10px] font-semibold">Accueil</span>
+    </button>
+    <button onclick="switchTab('timer')" id="mnav-timer" class="nav-btn flex flex-col items-center gap-0.5 text-slate-500 dark:text-slate-400 px-2 py-1">
+      <i data-lucide="timer" class="w-5 h-5"></i>
+      <span class="text-[10px] font-semibold">Chrono</span>
+    </button>
+    <button onclick="switchTab('subjects')" id="mnav-subjects" class="nav-btn flex flex-col items-center gap-0.5 text-slate-500 dark:text-slate-400 px-2 py-1">
+      <i data-lucide="book-open-check" class="w-5 h-5"></i>
+      <span class="text-[10px] font-semibold">Matières</span>
+    </button>
+    <button onclick="switchTab('stats')" id="mnav-stats" class="nav-btn flex flex-col items-center gap-0.5 text-slate-500 dark:text-slate-400 px-2 py-1">
+      <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+      <span class="text-[10px] font-semibold">Stats</span>
+    </button>
+    <button onclick="switchTab('journal')" id="mnav-journal" class="nav-btn flex flex-col items-center gap-0.5 text-slate-500 dark:text-slate-400 px-2 py-1">
+      <i data-lucide="notebook-pen" class="w-5 h-5"></i>
+      <span class="text-[10px] font-semibold">Journal</span>
+    </button>
+  </nav>
+
+  <!-- ================= MODALS ================= -->
+  <div id="modal-targets" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass rounded-2xl w-full max-w-sm p-5 space-y-4">
+      <h3 class="text-base font-bold">Objectifs de Temps</h3>
+      <div>
+        <label class="block text-xs mb-1">Objectif quotidien : <strong id="lbl-dt" class="text-indigoAcc font-mono">10h</strong></label>
+        <input id="input-daily-target" type="range" min="1" max="16" step="0.5" oninput="document.getElementById('lbl-dt').textContent=this.value+'h'" class="w-full h-2 bg-slate-200 dark:bg-white/10 rounded-lg appearance-none">
+      </div>
+      <div>
+        <label class="block text-xs mb-1">Objectif hebdomadaire : <strong id="lbl-wt" class="text-emeraldAcc font-mono">60h</strong></label>
+        <input id="input-weekly-target" type="range" min="5" max="100" step="1" oninput="document.getElementById('lbl-wt').textContent=this.value+'h'" class="w-full h-2 bg-slate-200 dark:bg-white/10 rounded-lg appearance-none">
+      </div>
+      <div class="flex gap-2">
+        <button onclick="closeModal('modal-targets')" class="flex-1 py-2.5 rounded-xl surface-input text-xs font-semibold">Annuler</button>
+        <button onclick="saveTargets()" class="flex-1 py-2.5 rounded-xl bg-emeraldAcc text-white text-xs font-bold">Enregistrer</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-finish" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass rounded-2xl w-full max-w-md p-5 space-y-3.5 max-h-[90vh] overflow-y-auto">
+      <h3 class="text-base font-bold">Bilan de la session Focus</h3>
+      <div class="grid grid-cols-3 gap-2 text-center surface-input rounded-xl p-3 text-xs">
+        <div><span class="text-slate-500 text-[10px] block">Brut</span><strong id="fin-gross" class="font-mono">0m</strong></div>
+        <div><span class="text-slate-500 text-[10px] block">Net</span><strong id="fin-net" class="font-mono text-emeraldAcc">0m</strong></div>
+        <div><span class="text-slate-500 text-[10px] block">Qualité</span><strong id="fin-qual" class="font-mono text-amberAcc">100%</strong></div>
+      </div>
+      <div>
+        <label class="block text-xs mb-1.5 font-semibold">Qualité de concentration (1–5)</label>
+        <div class="flex gap-2">
+          <button type="button" onclick="setFinishRating(1)" class="rate-btn flex-1 py-2 rounded-lg surface-input text-xs font-bold">1</button>
+          <button type="button" onclick="setFinishRating(2)" class="rate-btn flex-1 py-2 rounded-lg surface-input text-xs font-bold">2</button>
+          <button type="button" onclick="setFinishRating(3)" class="rate-btn flex-1 py-2 rounded-lg surface-input text-xs font-bold">3</button>
+          <button type="button" onclick="setFinishRating(4)" class="rate-btn flex-1 py-2 rounded-lg bg-emeraldAcc/20 border border-emeraldAcc text-emeraldAcc text-xs font-bold">4</button>
+          <button type="button" onclick="setFinishRating(5)" class="rate-btn flex-1 py-2 rounded-lg surface-input text-xs font-bold">5</button>
+        </div>
+      </div>
+      <div>
+        <label class="block text-xs mb-1 font-semibold">Points clés retenus</label>
+        <textarea id="fin-takeaways" rows="2" class="w-full surface-input rounded-xl p-2.5 text-xs"></textarea>
+      </div>
+      <div>
+        <label class="block text-xs mb-1 font-semibold">Démonstration / théorème maîtrisé</label>
+        <input id="fin-proof" type="text" placeholder="Ex: Théorème de Cayley-Hamilton" class="w-full surface-input rounded-xl px-3 py-2 text-xs">
+      </div>
+      <div class="flex gap-2 pt-1">
+        <button onclick="closeModal('modal-finish')" class="flex-1 py-2.5 rounded-xl surface-input text-xs font-semibold">Annuler</button>
+        <button onclick="saveSession()" class="flex-1 py-2.5 rounded-xl bg-emeraldAcc text-white text-xs font-bold">Sauvegarder</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-subject" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass rounded-2xl w-full max-w-sm p-5 space-y-3">
+      <h3 id="sub-modal-title" class="text-base font-bold">Nouvelle matière</h3>
+      <input type="hidden" id="sub-edit-id">
+      <input id="sub-name" type="text" placeholder="Nom de la matière" class="w-full surface-input rounded-xl px-3 py-2 text-xs">
+      <select id="sub-category" class="w-full surface-input rounded-xl px-3 py-2 text-xs">
+        <option value="Université">Université</option>
+        <option value="Personnel">Personnel</option>
+      </select>
+      <div class="grid grid-cols-3 gap-2">
+        <div><label class="text-[10px] text-slate-500">Coef</label><input id="sub-coef" type="number" min="1" value="3" class="w-full surface-input rounded-xl px-2 py-2 text-xs"></div>
+        <div><label class="text-[10px] text-slate-500">Maîtrise %</label><input id="sub-grade" type="number" min="0" max="100" value="65" class="w-full surface-input rounded-xl px-2 py-2 text-xs"></div>
+        <div><label class="text-[10px] text-slate-500">Obj. h</label><input id="sub-hours-goal" type="number" min="1" value="25" class="w-full surface-input rounded-xl px-2 py-2 text-xs"></div>
+      </div>
+      <div><label class="text-[10px] text-slate-500">Couleur</label><input id="sub-color" type="color" value="#6366F1" class="w-full h-9 rounded-lg surface-input p-1"></div>
+      <div class="flex gap-2 pt-2">
+        <button onclick="closeModal('modal-subject')" class="flex-1 py-2.5 rounded-xl surface-input text-xs font-semibold">Annuler</button>
+        <button onclick="saveSubject()" class="flex-1 py-2.5 rounded-xl bg-emeraldAcc text-white text-xs font-bold">Enregistrer</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-subject-detail" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass rounded-2xl w-full max-w-lg p-5 space-y-4 max-h-[88vh] overflow-y-auto no-scrollbar">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span id="det-color" class="w-3.5 h-3.5 rounded-full"></span>
+          <h3 id="det-title" class="text-base font-bold">Matière</h3>
+        </div>
+        <button onclick="closeModal('modal-subject-detail')" class="text-slate-500 hover:text-roseAcc"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="space-y-2">
+        <h4 class="text-xs font-bold uppercase tracking-wider text-indigoAcc">Chapitres du programme</h4>
+        <div id="det-chapters-list" class="space-y-1.5"></div>
+        <div class="flex gap-2 pt-1">
+          <input id="det-new-chapter" type="text" placeholder="Nouveau chapitre..." class="flex-1 surface-input rounded-xl px-3 py-2 text-xs">
+          <button onclick="addChapterToSubject()" class="bg-indigoAcc text-white text-xs font-bold px-3 rounded-xl">+</button>
+        </div>
+      </div>
+      <div class="space-y-2 pt-3 border-t border-slate-200 dark:border-white/10">
+        <h4 class="text-xs font-bold uppercase tracking-wider text-emeraldAcc">Carnet de Démonstrations & Théorèmes</h4>
+        <div id="det-proofs-list" class="space-y-1.5"></div>
+        <div class="flex gap-2 pt-1">
+          <input id="det-new-proof" type="text" placeholder="Nouveau théorème / démo..." class="flex-1 surface-input rounded-xl px-3 py-2 text-xs">
+          <button onclick="addProofToSubject()" class="bg-emeraldAcc text-white text-xs font-bold px-3 rounded-xl">+</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-exam" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass rounded-2xl w-full max-w-sm p-5 space-y-3">
+      <h3 class="text-base font-bold">Ajouter un examen</h3>
+      <input id="exam-title" type="text" placeholder="Ex: Partiel d'Algèbre Linéaire 2" class="w-full surface-input rounded-xl px-3 py-2 text-xs">
+      <select id="exam-subject" class="w-full surface-input rounded-xl px-3 py-2 text-xs"></select>
+      <div class="grid grid-cols-2 gap-2">
+        <input id="exam-date" type="date" class="surface-input rounded-xl px-2.5 py-2 text-xs">
+        <input id="exam-target" type="text" placeholder="Ex: 16/20" value="16/20" class="surface-input rounded-xl px-3 py-2 text-xs">
+      </div>
+      <div class="flex gap-2 pt-2">
+        <button onclick="closeModal('modal-exam')" class="flex-1 py-2.5 rounded-xl surface-input text-xs font-semibold">Annuler</button>
+        <button onclick="saveExam()" class="flex-1 py-2.5 rounded-xl bg-indigoAcc text-white text-xs font-bold">Ajouter</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 hidden bg-emeraldAcc text-white font-bold text-xs px-4 py-2 rounded-full shadow-xl"></div>
+
+<script>
+// ===================== CONSTANTS & THEME =====================
+const STORAGE_KEY = 'focus_cracker_pro_ultimate_v1';
+const THEME_KEY = 'focus_cracker_theme';
+let charts = {};
+let subjectFilter = 'all';
+let activeSubjectDetailId = null;
+let finishRating = 4;
+let currentMood = 4;
+
+function applyTheme(mode) {
+  const isDark = mode === 'dark';
+  document.documentElement.classList.toggle('dark', isDark);
+  localStorage.setItem(THEME_KEY, mode);
+  document.querySelectorAll('.theme-label').forEach(el => {
+    el.textContent = isDark ? 'Mode Clair' : 'Mode Sombre';
+  });
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  if (metaTheme) metaTheme.setAttribute('content', isDark ? '#080A10' : '#F4F6FA');
+  lucide.createIcons();
+  if (document.getElementById('tab-stats').classList.contains('active')) renderStats();
+}
+function toggleTheme() {
+  const next = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+  applyTheme(next);
+}
+
+// ===================== HELPERS =====================
+function isoDate(offset = 0) {
+  const d = new Date(); d.setDate(d.getDate() + offset);
+  return d.toISOString().split('T')[0];
+}
+function fmtHM(sec) {
+  const s = Math.max(0, Math.floor(sec));
+  return `${Math.floor(s / 3600)}h ${String(Math.floor((s % 3600) / 60)).padStart(2, '0')}m`;
+}
+function fmtHMS(sec) {
+  const s = Math.max(0, Math.floor(sec));
+  return `${String(Math.floor(s / 3600)).padStart(2, '0')}:${String(Math.floor((s % 3600) / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+}
+function daysFromToday(dateStr) {
+  return Math.ceil((new Date(dateStr) - new Date(isoDate(0))) / 86400000);
+}
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.classList.remove('hidden');
+  setTimeout(() => el.classList.add('hidden'), 2400);
+}
+
+// ===================== DEFAULT DATA (7 EXACT SUBJECTS) =====================
+function getDefaultData() {
+  return {
+    settings: { dailyGoalHours: 10, weeklyGoalHours: 60 },
+    subjects: [
+      {
+        id: 'topo', name: 'Topologie de ℝ', category: 'Université', color: '#8B5CF6', coef: 5, grade: 72, hoursGoal: 40,
+        chapters: [
+          { id: 'c1', name: 'Ouverts, fermés et voisinages', status: 'Maîtrisé' },
+          { id: 'c2', name: 'Suites de Cauchy et complétude', status: 'En cours' },
+          { id: 'c3', name: 'Compacité (Bolzano-Weierstrass, Heine-Borel)', status: 'À faire' },
+          { id: 'c4', name: 'Connexité et théorème des valeurs intermédiaires', status: 'À faire' },
+        ],
+        proofs: [
+          { id: 'p1', name: 'Théorème de Bolzano-Weierstrass', status: 'Maîtrisé', lastReview: isoDate(-2) },
+          { id: 'p2', name: 'Théorème de Heine-Borel dans ℝ', status: 'À revoir', lastReview: isoDate(-9) },
+        ]
+      },
+      {
+        id: 'proba', name: 'Probabilités', category: 'Université', color: '#F59E0B', coef: 4, grade: 68, hoursGoal: 32,
+        chapters: [
+          { id: 'c5', name: 'Espaces probabilisés et tribus', status: 'Maîtrisé' },
+          { id: 'c6', name: 'Variables aléatoires discrètes et continues', status: 'En cours' },
+          { id: 'c7', name: 'Espérance, variance et inégalités (Markov, Bienaymé-Tchebychev)', status: 'En cours' },
+          { id: 'c8', name: 'Lois usuelles et théorème limite central', status: 'À faire' },
+        ],
+        proofs: [
+          { id: 'p3', name: 'Inégalité de Bienaymé-Tchebychev', status: 'Maîtrisé', lastReview: isoDate(-1) },
+          { id: 'p4', name: 'Formule de transfert', status: 'En cours', lastReview: isoDate(-5) },
+        ]
+      },
+      {
+        id: 'py', name: 'Informatique (Python)', category: 'Université', color: '#06B6D4', coef: 4, grade: 84, hoursGoal: 28,
+        chapters: [
+          { id: 'c9', name: 'Structures de données et complexité', status: 'Maîtrisé' },
+          { id: 'c10', name: 'Programmation Orientée Objet (POO)', status: 'Maîtrisé' },
+          { id: 'c11', name: 'Algorithmique et récursivité', status: 'En cours' },
+          { id: 'c12', name: 'Bibliothèques scientifiques (NumPy / Matplotlib)', status: 'En cours' },
+        ],
+        proofs: []
+      },
+      {
+        id: 'en', name: 'Anglais', category: 'Université', color: '#EC4899', coef: 2, grade: 76, hoursGoal: 14,
+        chapters: [
+          { id: 'c13', name: 'Compréhension écrite & vocabulaire académique', status: 'Maîtrisé' },
+          { id: 'c14', name: 'Expression orale & accent naturel', status: 'En cours' },
+          { id: 'c15', name: 'Grammaire avancée & essais', status: 'À faire' },
+        ],
+        proofs: []
+      },
+      {
+        id: 'alg2', name: 'Algèbre Linéaire 2 (Espaces duaux & Réduction)', category: 'Université', color: '#6366F1', coef: 5, grade: 70, hoursGoal: 42,
+        chapters: [
+          { id: 'c16', name: 'Formes linéaires et espace dual E*', status: 'Maîtrisé' },
+          { id: 'c17', name: 'Base duale, bidual et orthogonalité', status: 'En cours' },
+          { id: 'c18', name: 'Valeurs propres, vecteurs propres et polynôme caractéristique', status: 'En cours' },
+          { id: 'c19', name: 'Diagonalisation, trigonalisation et Cayley-Hamilton', status: 'À faire' },
+          { id: 'c20', name: 'Réduction de Jordan', status: 'À faire' },
+        ],
+        proofs: [
+          { id: 'p5', name: 'Théorème de Cayley-Hamilton', status: 'En cours', lastReview: isoDate(-4) },
+          { id: 'p6', name: 'Dimension de l\'orthogonal d\'un sous-espace', status: 'Maîtrisé', lastReview: isoDate(-2) },
+        ]
+      },
+      {
+        id: 'meca', name: 'Mécanique du solide rigide (Physique)', category: 'Université', color: '#10B981', coef: 4, grade: 65, hoursGoal: 30,
+        chapters: [
+          { id: 'c21', name: 'Cinématique du solide et champ des vitesses', status: 'Maîtrisé' },
+          { id: 'c22', name: 'Torseur cinétique et dynamique', status: 'En cours' },
+          { id: 'c23', name: 'Tenseur d\'inertie et théorème de Huygens-Steiner', status: 'À faire' },
+          { id: 'c24', name: 'Théorèmes généraux de la dynamique (PFD / TMC)', status: 'À faire' },
+        ],
+        proofs: [
+          { id: 'p7', name: 'Théorème de Huygens-Steiner', status: 'À revoir', lastReview: isoDate(-8) },
+        ]
+      },
+      {
+        id: 'ru', name: 'Russe', category: 'Personnel', color: '#F43F5E', coef: 1, grade: 55, hoursGoal: 15,
+        chapters: [
+          { id: 'c25', name: 'Alphabet cyrillique & phonétique', status: 'Maîtrisé' },
+          { id: 'c26', name: 'Lecture et prononciation de base', status: 'En cours' },
+          { id: 'c27', name: 'Vocabulaire quotidien et phrases essentielles', status: 'À faire' },
+        ],
+        proofs: []
+      },
+    ],
+    dailyTasks: [
+      { id: 't1', text: 'Refaire la démo de Bolzano-Weierstrass', subjectId: 'topo', done: true },
+      { id: 't2', text: 'Exercices sur les bases duales et bidual', subjectId: 'alg2', done: false },
+      { id: 't3', text: 'Calculer 2 tenseurs d\'inertie (cylindre, sphère)', subjectId: 'meca', done: false },
+      { id: 't4', text: '15 min de lecture cyrillique à voix haute', subjectId: 'ru', done: false },
+    ],
+    weeklyGoals: [
+      { id: 'w1', text: 'Atteindre 60h de focus net cette semaine', done: false },
+      { id: 'w2', text: 'Finir le chapitre Diagonalisation en Algèbre 2', done: false },
+      { id: 'w3', text: 'Maîtriser 30 mots nouveaux en Russe', done: true },
+    ],
+    exams: [
+      { id: 'e1', title: 'Partiel Topologie de ℝ', subjectId: 'topo', date: isoDate(5), target: '16/20' },
+      { id: 'e2', title: 'DS Algèbre Linéaire 2', subjectId: 'alg2', date: isoDate(11), target: '15/20' },
+      { id: 'e3', title: 'Contrôle Mécanique du solide', subjectId: 'meca', date: isoDate(17), target: '15/20' },
+    ],
+    sessions: [
+      { id: 'se1', subjectId: 'topo', chapter: 'Suites de Cauchy', date: isoDate(0), hour: 5, grossSec: 7200, netSec: 6800, distractions: 1, reasons: ['Fatigue'], rating: 5, takeaways: 'Bien compris le lien entre Cauchy et convergence dans ℝ.' },
+      { id: 'se2', subjectId: 'alg2', chapter: 'Espace dual E*', date: isoDate(0), hour: 9, grossSec: 5400, netSec: 4950, distractions: 2, reasons: ['Téléphone', 'Pensées'], rating: 4, takeaways: 'Base duale plus claire avec le symbole de Kronecker.' },
+      { id: 'se3', subjectId: 'ru', chapter: 'Lecture cyrillique', date: isoDate(0), hour: 20, grossSec: 2100, netSec: 1950, distractions: 0, reasons: [], rating: 5, takeaways: 'Bonne fluidité sur les voyelles molles.' },
+      { id: 'se4', subjectId: 'meca', chapter: 'Torseur cinétique', date: isoDate(-1), hour: 6, grossSec: 7200, netSec: 6400, distractions: 2, reasons: ['Environnement', 'Fatigue'], rating: 4, takeaways: 'Attention aux signes dans le produit vectoriel.' },
+      { id: 'se5', subjectId: 'proba', chapter: 'Variables aléatoires', date: isoDate(-1), hour: 15, grossSec: 6300, netSec: 5800, distractions: 1, reasons: ['Téléphone'], rating: 4, takeaways: 'Formule de transfert maîtrisée.' },
+      { id: 'se6', subjectId: 'py', chapter: 'POO & NumPy', date: isoDate(-2), hour: 16, grossSec: 5400, netSec: 5100, distractions: 1, reasons: ['Pensées'], rating: 5, takeaways: 'Vectorisation NumPy très rapide.' },
+      { id: 'se7', subjectId: 'en', chapter: 'Vocabulaire académique', date: isoDate(-3), hour: 18, grossSec: 3600, netSec: 3300, distractions: 1, reasons: ['Téléphone'], rating: 4, takeaways: 'Expressions de transition pour essais.' },
+      { id: 'se8', subjectId: 'alg2', chapter: 'Réduction', date: isoDate(-4), hour: 5, grossSec: 9000, netSec: 8400, distractions: 1, reasons: ['Fatigue'], rating: 5, takeaways: 'Polynôme caractéristique factorisé vite.' },
+      { id: 'se9', subjectId: 'topo', chapter: 'Ouverts & fermés', date: isoDate(-5), hour: 4, grossSec: 8100, netSec: 7700, distractions: 0, reasons: [], rating: 5, takeaways: 'Parfait.' },
+      { id: 'se10', subjectId: 'proba', chapter: 'Inégalités', date: isoDate(-6), hour: 10, grossSec: 5400, netSec: 4800, distractions: 2, reasons: ['Téléphone', 'Environnement'], rating: 3, takeaways: 'Revoir Markov vs Tchebychev.' },
+    ],
+    journal: {
+      [isoDate(0)]: {
+        mood: 5, energy: 8,
+        reflection: 'Super session dès 5h sur la Topologie de ℝ, puis une bonne avancée en Algèbre 2.',
+        learned: 'La caractérisation de la base duale via le symbole de Kronecker simplifie tout.',
+        mistakes: 'Vérifier les conditions d\'application du théorème de Huygens-Steiner.',
+        nextPriority: 'Finir le TD sur la réduction des endomorphismes.'
+      }
+    }
+  };
+}
+
+let state = loadState();
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return getDefaultData();
+}
+function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+function getSubject(id) {
+  return state.subjects.find(s => s.id === id) || { name: 'Autre', category: 'Université', color: '#64748B', coef: 1, grade: 0, hoursGoal: 10, chapters: [], proofs: [] };
+}
+function calcStreak() {
+  let streak = 0;
+  for (let i = 0; i < 365; i++) {
+    const has = state.sessions.some(s => s.date === isoDate(-i) && s.netSec > 0);
+    if (has) streak++; else if (i === 0) continue; else break;
+  }
+  return streak;
+}
+
+// ===================== NAVIGATION & MODALS =====================
+const tabTitles = {
+  home: 'Accueil & Objectifs',
+  timer: 'Chrono & Focus Studio',
+  subjects: 'Matières, Chapitres & Démos',
+  stats: 'Statistiques Avancées',
+  journal: 'Journal Quotidien & Paramètres'
+};
+function switchTab(name) {
+  document.querySelectorAll('.tab-view').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.nav-btn, .nav-btn-desktop').forEach(el => el.classList.remove('active'));
+  document.getElementById(`tab-${name}`).classList.add('active');
+  document.getElementById(`mnav-${name}`)?.classList.add('active');
+  document.getElementById(`dnav-${name}`)?.classList.add('active');
+  document.getElementById('desktop-page-title').textContent = tabTitles[name];
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (name === 'home') renderHome();
+  if (name === 'subjects') renderSubjects();
+  if (name === 'stats') renderStats();
+  if (name === 'journal') { loadJournalEntry(); renderHistory(); }
+  lucide.createIcons();
+}
+function openModal(id) {
+  if (id === 'modal-targets') {
+    document.getElementById('input-daily-target').value = state.settings.dailyGoalHours;
+    document.getElementById('lbl-dt').textContent = state.settings.dailyGoalHours + 'h';
+    document.getElementById('input-weekly-target').value = state.settings.weeklyGoalHours;
+    document.getElementById('lbl-wt').textContent = state.settings.weeklyGoalHours + 'h';
+  }
+  if (id === 'modal-exam') { populateSelects(); document.getElementById('exam-date').value = isoDate(7); }
+  document.getElementById(id).classList.remove('hidden');
+  lucide.createIcons();
+}
+function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+function populateSelects() {
+  const opts = state.subjects.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+  ['timer-subject', 'task-subject', 'exam-subject'].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = opts; });
+  const hf = document.getElementById('history-filter');
+  if (hf) hf.innerHTML = `<option value="all">Toutes les matières</option>` + opts;
+}
+
+// ===================== TAB 1: HOME =====================
+function renderHome() {
+  const dl = new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
+  document.getElementById('header-date-mobile').textContent = dl;
+  document.getElementById('header-date-desktop').textContent = dl;
+  const h = new Date().getHours();
+  document.getElementById('greeting-text').textContent = h < 12 ? 'Bonjour' : h < 18 ? 'Bon après-midi' : 'Bonsoir';
+
+  const streak = calcStreak();
+  document.getElementById('header-streak').textContent = `${streak}j`;
+  document.getElementById('desktop-streak').textContent = `${streak}j`;
+
+  const todayS = state.sessions.filter(s => s.date === isoDate(0));
+  const dGross = todayS.reduce((a, b) => a + b.grossSec, 0);
+  const dNet = todayS.reduce((a, b) => a + b.netSec, 0);
+  const dGoal = state.settings.dailyGoalHours * 3600;
+  const dPctNet = Math.min(100, Math.round((dNet / dGoal) * 100));
+  const dPctGross = Math.min(100, Math.round((dGross / dGoal) * 100));
+
+  document.getElementById('daily-target-badge').textContent = `${state.settings.dailyGoalHours}h`;
+  document.getElementById('daily-pct-text').textContent = `${dPctNet}%`;
+  document.getElementById('home-daily-net').textContent = fmtHM(dNet);
+  document.getElementById('home-daily-gross').textContent = fmtHM(dGross);
+  document.getElementById('daily-net-ring').style.strokeDashoffset = 251.2 - (251.2 * dPctNet / 100);
+  document.getElementById('daily-gross-ring').style.strokeDashoffset = 251.2 - (251.2 * dPctGross / 100);
+
+  const last7 = new Set(Array.from({ length: 7 }, (_, i) => isoDate(-i)));
+  const weekS = state.sessions.filter(s => last7.has(s.date));
+  const wGross = weekS.reduce((a, b) => a + b.grossSec, 0);
+  const wNet = weekS.reduce((a, b) => a + b.netSec, 0);
+  const wGoal = state.settings.weeklyGoalHours * 3600;
+  const wPctNet = Math.min(100, Math.round((wNet / wGoal) * 100));
+  const wPctGross = Math.min(100, Math.round((wGross / wGoal) * 100));
+
+  document.getElementById('weekly-target-badge').textContent = `${state.settings.weeklyGoalHours}h`;
+  document.getElementById('weekly-pct-text').textContent = `${wPctNet}%`;
+  document.getElementById('home-weekly-net').textContent = fmtHM(wNet);
+  document.getElementById('home-weekly-gross').textContent = fmtHM(wGross);
+  document.getElementById('weekly-net-ring').style.strokeDashoffset = 251.2 - (251.2 * wPctNet / 100);
+  document.getElementById('weekly-gross-ring').style.strokeDashoffset = 251.2 - (251.2 * wPctGross / 100);
+
+  const focus7 = wGross > 0 ? Math.round((wNet / wGross) * 100) : 0;
+  const disc = Math.min(100, Math.round(focus7 * 0.7 + Math.min(100, streak * 10) * 0.3));
+  document.getElementById('home-discipline-score').textContent = `${disc}%`;
+  document.getElementById('discipline-ring').style.strokeDashoffset = 201 - (201 * disc / 100);
+
+  document.getElementById('summary-chapters-today').textContent = new Set(todayS.map(s => s.chapter).filter(Boolean)).size;
+  document.getElementById('summary-proofs-total').textContent = state.subjects.reduce((acc, s) => acc + (s.proofs || []).filter(p => p.status === 'Maîtrisé').length, 0);
+  document.getElementById('summary-sessions-7d').textContent = weekS.length;
+  document.getElementById('summary-focus-7d').textContent = `${focus7}%`;
+
+  const tDone = state.dailyTasks.filter(t => t.done).length;
+  document.getElementById('daily-tasks-count').textContent = `${tDone}/${state.dailyTasks.length}`;
+  document.getElementById('daily-tasks-list').innerHTML = state.dailyTasks.map(t => {
+    const sub = getSubject(t.subjectId);
+    return `<div class="flex items-center justify-between gap-2 surface-input rounded-xl px-3 py-2">
+      <label class="flex items-center gap-2.5 flex-1 cursor-pointer min-w-0">
+        <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleDailyTask('${t.id}')" class="accent-emeraldAcc w-4 h-4 rounded shrink-0">
+        <span class="text-xs truncate ${t.done ? 'line-through text-slate-400' : ''}">${t.text}</span>
+      </label>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <span class="w-2 h-2 rounded-full" style="background:${sub.color}" title="${sub.name}"></span>
+        <button onclick="deleteDailyTask('${t.id}')" class="text-slate-400 hover:text-roseAcc text-sm px-1">×</button>
+      </div>
+    </div>`;
+  }).join('');
+
+  const wDone = state.weeklyGoals.filter(g => g.done).length;
+  const wPct = state.weeklyGoals.length ? Math.round((wDone / state.weeklyGoals.length) * 100) : 0;
+  document.getElementById('weekly-goals-count').textContent = `${wPct}%`;
+  document.getElementById('weekly-goals-bar').style.width = `${wPct}%`;
+  document.getElementById('weekly-goals-list').innerHTML = state.weeklyGoals.map(g => `
+    <div class="flex items-center justify-between gap-2 surface-input rounded-xl px-3 py-2">
+      <label class="flex items-center gap-2.5 flex-1 cursor-pointer min-w-0">
+        <input type="checkbox" ${g.done ? 'checked' : ''} onchange="toggleWeeklyGoal('${g.id}')" class="accent-indigoAcc w-4 h-4 rounded shrink-0">
+        <span class="text-xs truncate ${g.done ? 'line-through text-slate-400' : ''}">${g.text}</span>
+      </label>
+      <button onclick="deleteWeeklyGoal('${g.id}')" class="text-slate-400 hover:text-roseAcc text-sm px-1">×</button>
+    </div>`).join('');
+
+  const exams = [...state.exams].sort((a, b) => a.date.localeCompare(b.date));
+  document.getElementById('home-exams-list').innerHTML = exams.map(e => {
+    const sub = getSubject(e.subjectId); const d = daysFromToday(e.date);
+    return `<div class="surface-input rounded-xl p-3.5 flex items-center justify-between gap-2">
+      <div class="min-w-0">
+        <div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full shrink-0" style="background:${sub.color}"></span><p class="text-xs font-bold truncate">${e.title}</p></div>
+        <p class="text-[10px] text-slate-500 dark:text-slate-400 mt-1">${sub.name} • Obj: <strong class="text-emeraldAcc">${e.target}</strong></p>
+      </div>
+      <span class="text-xs font-mono font-bold px-2.5 py-1 rounded-lg shrink-0 ${d <= 6 ? 'bg-roseAcc/15 text-roseAcc' : 'bg-indigoAcc/15 text-indigoAcc'}">${d < 0 ? 'Passé' : 'J-' + d}</span>
+    </div>`;
+  }).join('');
+}
+
+function saveTargets() {
+  state.settings.dailyGoalHours = Number(document.getElementById('input-daily-target').value) || 10;
+  state.settings.weeklyGoalHours = Number(document.getElementById('input-weekly-target').value) || 60;
+  saveState(); closeModal('modal-targets'); renderHome(); showToast('Objectifs mis à jour');
+}
+function addDailyTask() {
+  const inp = document.getElementById('task-input'); if (!inp.value.trim()) return;
+  state.dailyTasks.push({ id: 't' + Date.now(), text: inp.value.trim(), subjectId: document.getElementById('task-subject').value, done: false });
+  inp.value = ''; saveState(); renderHome();
+}
+function toggleDailyTask(id) { const t = state.dailyTasks.find(x => x.id === id); if (t) t.done = !t.done; saveState(); renderHome(); }
+function deleteDailyTask(id) { state.dailyTasks = state.dailyTasks.filter(x => x.id !== id); saveState(); renderHome(); }
+function addWeeklyGoal() {
+  const inp = document.getElementById('wgoal-input'); if (!inp.value.trim()) return;
+  state.weeklyGoals.push({ id: 'w' + Date.now(), text: inp.value.trim(), done: false });
+  inp.value = ''; saveState(); renderHome();
+}
+function toggleWeeklyGoal(id) { const g = state.weeklyGoals.find(x => x.id === id); if (g) g.done = !g.done; saveState(); renderHome(); }
+function deleteWeeklyGoal(id) { state.weeklyGoals = state.weeklyGoals.filter(x => x.id !== id); saveState(); renderHome(); }
+function saveExam() {
+  const title = document.getElementById('exam-title').value.trim(); if (!title) return;
+  state.exams.push({ id: 'e' + Date.now(), title, subjectId: document.getElementById('exam-subject').value, date: document.getElementById('exam-date').value, target: document.getElementById('exam-target').value || '16/20' });
+  saveState(); closeModal('modal-exam'); renderHome(); showToast('Examen ajouté');
+}
+
+// ===================== TAB 2: CHRONO & FOCUS =====================
+let timerMode = 'free', targetDurationSec = 0, timerInterval = null;
+let isRunning = false, hasStarted = false, grossSec = 0, netSec = 0, distCount = 0, distReasons = [];
+
+function setTimerMode(mode) {
+  if (hasStarted) return showToast('Termine la session en cours');
+  timerMode = mode;
+  targetDurationSec = mode === 'pomo25' ? 1500 : mode === 'pomo50' ? 3000 : mode === 'deep90' ? 5400 : 0;
+  ['free', 'pomo25', 'pomo50', 'deep90'].forEach(m => {
+    document.getElementById(`tmode-${m}`).className = m === mode
+      ? 'py-2 text-[11px] font-bold rounded-lg bg-indigoAcc text-white transition'
+      : 'py-2 text-[11px] font-bold rounded-lg text-slate-500 dark:text-slate-400 transition';
+  });
+  updateTimerUI();
+}
+function toggleTimer() {
+  const btn = document.getElementById('btn-timer-toggle');
+  if (!isRunning) {
+    isRunning = true; hasStarted = true;
+    document.getElementById('btn-timer-finish').disabled = false;
+    document.getElementById('timer-phase-badge').textContent = 'En concentration';
+    btn.innerHTML = `<i data-lucide="pause" class="w-4 h-4 fill-current"></i> Pause`;
+    btn.className = 'flex-1 py-3.5 rounded-xl bg-amberAcc hover:opacity-95 text-white font-bold text-sm flex items-center justify-center gap-2 active:scale-95 transition';
+    lucide.createIcons();
+    if (timerInterval) clearInterval(timerInterval);
+    timerInterval = setInterval(() => {
+      grossSec++; if (isRunning) netSec++;
+      if (targetDurationSec > 0 && netSec >= targetDurationSec) { toggleTimer(); showToast('Session terminée !'); }
+      updateTimerUI();
+    }, 1000);
+  } else {
+    isRunning = false;
+    document.getElementById('timer-phase-badge').textContent = 'En pause';
+    btn.innerHTML = `<i data-lucide="play" class="w-4 h-4 fill-current"></i> Reprendre`;
+    btn.className = 'flex-1 py-3.5 rounded-xl bg-emeraldAcc hover:opacity-95 text-white font-bold text-sm flex items-center justify-center gap-2 active:scale-95 transition';
+    lucide.createIcons();
+  }
+}
+function logDistraction(r) { distCount++; distReasons.push(r); updateTimerUI(); showToast(`Distraction: ${r}`); }
+function updateTimerUI() {
+  const showSec = targetDurationSec > 0 ? Math.max(0, targetDurationSec - netSec) : netSec;
+  document.getElementById('timer-display').textContent = fmtHMS(showSec);
+  document.getElementById('timer-net-live').textContent = fmtHMS(netSec);
+  document.getElementById('timer-gross-live').textContent = fmtHMS(grossSec);
+  const qual = grossSec > 0 ? Math.max(0, Math.min(100, Math.round((netSec / grossSec) * 100 - distCount * 2))) : 100;
+  document.getElementById('timer-quality-live').textContent = `${qual}%`;
+  document.getElementById('timer-dist-live').textContent = distCount;
+  const ratio = targetDurationSec > 0 ? (netSec / targetDurationSec) : ((netSec % 3600) / 3600);
+  document.getElementById('timer-progress-ring').style.strokeDashoffset = 666 - (666 * Math.min(1, ratio));
+}
+function openFinishSessionModal() {
+  if (timerInterval) clearInterval(timerInterval);
+  isRunning = false;
+  const qual = grossSec > 0 ? Math.max(0, Math.min(100, Math.round((netSec / grossSec) * 100 - distCount * 2))) : 100;
+  document.getElementById('fin-gross').textContent = fmtHM(grossSec);
+  document.getElementById('fin-net').textContent = fmtHM(netSec);
+  document.getElementById('fin-qual').textContent = `${qual}%`;
+  openModal('modal-finish');
+}
+function setFinishRating(n) {
+  finishRating = n;
+  document.querySelectorAll('.rate-btn').forEach((b, i) => {
+    b.className = (i + 1) === n ? 'rate-btn flex-1 py-2 rounded-lg bg-emeraldAcc/20 border border-emeraldAcc text-emeraldAcc text-xs font-bold' : 'rate-btn flex-1 py-2 rounded-lg surface-input text-xs font-bold';
+  });
+}
+function saveSession() {
+  const subjectId = document.getElementById('timer-subject').value;
+  if (netSec > 0) {
+    state.sessions.unshift({
+      id: 'se' + Date.now(), subjectId, chapter: document.getElementById('timer-chapter').value.trim(),
+      date: isoDate(0), hour: new Date().getHours(), grossSec: Math.max(grossSec, netSec), netSec,
+      distractions: distCount, reasons: distReasons, rating: finishRating, takeaways: document.getElementById('fin-takeaways').value.trim()
+    });
+    const proof = document.getElementById('fin-proof').value.trim();
+    if (proof) {
+      const s = state.subjects.find(x => x.id === subjectId);
+      if (s) s.proofs.push({ id: 'p' + Date.now(), name: proof, status: 'Maîtrisé', lastReview: isoDate(0) });
+    }
+    saveState(); showToast('Session sauvegardée !');
+  }
+  grossSec = 0; netSec = 0; distCount = 0; distReasons = []; hasStarted = false;
+  document.getElementById('fin-takeaways').value = ''; document.getElementById('fin-proof').value = '';
+  document.getElementById('btn-timer-finish').disabled = true;
+  document.getElementById('timer-phase-badge').textContent = 'Prêt';
+  const btn = document.getElementById('btn-timer-toggle');
+  btn.innerHTML = `<i data-lucide="play" class="w-4 h-4 fill-current"></i> Démarrer`;
+  btn.className = 'flex-1 py-3.5 rounded-xl bg-emeraldAcc hover:opacity-95 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-emeraldAcc/20 active:scale-95 transition';
+  updateTimerUI(); closeModal('modal-finish'); renderHome(); lucide.createIcons();
+}
+
+// Ambient Soundscapes (Web Audio API)
+let audioCtx = null, noiseSrc = null, oscL = null, oscR = null, gainNode = null;
+function setAmbientSound(type) {
+  ['off', 'rain', 'brown', 'alpha'].forEach(t => {
+    document.getElementById(`snd-${t}`).className = t === type
+      ? 'py-2 rounded-xl border border-indigoAcc bg-indigoAcc/15 text-indigoAcc text-xs font-bold'
+      : 'py-2 rounded-xl surface-input text-xs font-semibold';
+  });
+  if (noiseSrc) { try { noiseSrc.stop(); } catch (e) {} noiseSrc = null; }
+  if (oscL) { try { oscL.stop(); oscR.stop(); } catch (e) {} oscL = null; }
+  if (audioCtx) { try { audioCtx.close(); } catch (e) {} audioCtx = null; }
+  if (type === 'off') { document.getElementById('audio-status').textContent = 'OFF'; return; }
+  try {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    gainNode = audioCtx.createGain();
+    gainNode.gain.value = parseFloat(document.getElementById('audio-vol').value);
+    gainNode.connect(audioCtx.destination);
+    if (type === 'alpha') {
+      oscL = audioCtx.createOscillator(); oscR = audioCtx.createOscillator();
+      oscL.frequency.value = 200; oscR.frequency.value = 210; // 10 Hz Alpha binaural
+      const panL = audioCtx.createStereoPanner(); panL.pan.value = -1;
+      const panR = audioCtx.createStereoPanner(); panR.pan.value = 1;
+      oscL.connect(panL); panL.connect(gainNode);
+      oscR.connect(panR); panR.connect(gainNode);
+      oscL.start(); oscR.start();
+    } else {
+      const buf = audioCtx.createBuffer(1, audioCtx.sampleRate * 2, audioCtx.sampleRate);
+      const data = buf.getChannelData(0); let last = 0;
+      for (let i = 0; i < data.length; i++) {
+        const w = Math.random() * 2 - 1;
+        if (type === 'brown') { data[i] = (last + 0.02 * w) / 1.02; last = data[i]; data[i] *= 3; }
+        else data[i] = w * 0.35;
+      }
+      noiseSrc = audioCtx.createBufferSource(); noiseSrc.buffer = buf; noiseSrc.loop = true;
+      const f = audioCtx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = type === 'brown' ? 320 : 900;
+      noiseSrc.connect(f); f.connect(gainNode); noiseSrc.start();
+    }
+    document.getElementById('audio-status').textContent = 'ON';
+  } catch (e) { showToast('Audio indisponible'); }
+}
+function updateAmbientVolume(v) { if (gainNode) gainNode.gain.value = parseFloat(v); }
+
+// ===================== TAB 3: MATIÈRES, CHAPITRES & DÉMOS =====================
+function setSubjectFilter(cat) {
+  subjectFilter = cat;
+  document.getElementById('sf-all').className = cat === 'all' ? 'px-2.5 py-1 rounded-lg bg-indigoAcc text-white text-[11px] font-bold' : 'px-2.5 py-1 rounded-lg text-[11px] font-semibold text-slate-500';
+  document.getElementById('sf-uni').className = cat === 'Université' ? 'px-2.5 py-1 rounded-lg bg-indigoAcc text-white text-[11px] font-bold' : 'px-2.5 py-1 rounded-lg text-[11px] font-semibold text-slate-500';
+  document.getElementById('sf-perso').className = cat === 'Personnel' ? 'px-2.5 py-1 rounded-lg bg-indigoAcc text-white text-[11px] font-bold' : 'px-2.5 py-1 rounded-lg text-[11px] font-semibold text-slate-500';
+  renderSubjects();
+}
+function renderSubjects() {
+  const list = state.subjects.filter(s => subjectFilter === 'all' || s.category === subjectFilter);
+  document.getElementById('subjects-grid').innerHTML = list.map(s => {
+    const netHrs = state.sessions.filter(se => se.subjectId === s.id).reduce((a, b) => a + b.netSec, 0) / 3600;
+    const pct = Math.min(100, Math.round((netHrs / (s.hoursGoal || 1)) * 100));
+    const mastered = (s.chapters || []).filter(c => c.status === 'Maîtrisé').length;
+    return `<div class="glass rounded-2xl p-4 space-y-3 hover:border-indigoAcc/40 transition">
+      <div class="flex items-start justify-between gap-2">
+        <div class="flex items-start gap-2.5 min-w-0">
+          <span class="w-3.5 h-3.5 rounded-full shrink-0 mt-1" style="background:${s.color}"></span>
+          <div class="min-w-0">
+            <h3 class="text-sm font-bold leading-snug">${s.name}</h3>
+            <div class="flex items-center gap-1.5 mt-1">
+              <span class="text-[9px] font-bold px-2 py-0.5 rounded-full ${s.category === 'Personnel' ? 'bg-roseAcc/15 text-roseAcc' : 'bg-indigoAcc/15 text-indigoAcc'}">${s.category}</span>
+              <span class="text-[10px] text-slate-500 dark:text-slate-400">Maîtrise: ${s.grade}%</span>
+            </div>
+          </div>
+        </div>
+        <div class="flex gap-1 shrink-0">
+          <button onclick="openSubjectModal('${s.id}')" class="p-1.5 rounded-lg surface-input"><i data-lucide="edit-2" class="w-3 h-3"></i></button>
+          <button onclick="deleteSubject('${s.id}')" class="p-1.5 rounded-lg bg-roseAcc/10 text-roseAcc"><i data-lucide="trash-2" class="w-3 h-3"></i></button>
+        </div>
+      </div>
+      <div class="space-y-1">
+        <div class="flex justify-between text-[11px]"><span class="text-slate-500 dark:text-slate-400">Progression horaire</span><span class="font-mono font-semibold">${netHrs.toFixed(1)}h / ${s.hoursGoal}h</span></div>
+        <div class="w-full h-1.5 bg-slate-200 dark:bg-white/10 rounded-full overflow-hidden"><div class="h-full rounded-full" style="width:${pct}%; background:${s.color}"></div></div>
+      </div>
+      <div class="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+        <span>${mastered}/${(s.chapters || []).length} chapitres maîtrisés</span>
+        <span class="text-emeraldAcc font-semibold">${(s.proofs || []).length} démos</span>
+      </div>
+      <button onclick="openSubjectDetail('${s.id}')" class="w-full py-2 rounded-xl surface-input hover:border-indigoAcc text-xs font-bold transition">Ouvrir chapitres & démos</button>
+    </div>`;
+  }).join('');
+  lucide.createIcons();
+}
+function openSubjectModal(id = null) {
+  document.getElementById('sub-edit-id').value = id || '';
+  if (id) {
+    const s = getSubject(id);
+    document.getElementById('sub-modal-title').textContent = 'Modifier la matière';
+    document.getElementById('sub-name').value = s.name;
+    document.getElementById('sub-category').value = s.category || 'Université';
+    document.getElementById('sub-coef').value = s.coef;
+    document.getElementById('sub-grade').value = s.grade;
+    document.getElementById('sub-hours-goal').value = s.hoursGoal;
+    document.getElementById('sub-color').value = s.color;
+  } else {
+    document.getElementById('sub-modal-title').textContent = 'Nouvelle matière';
+    document.getElementById('sub-name').value = '';
+    document.getElementById('sub-category').value = 'Université';
+    document.getElementById('sub-coef').value = 3;
+    document.getElementById('sub-grade').value = 65;
+    document.getElementById('sub-hours-goal').value = 25;
+    document.getElementById('sub-color').value = '#6366F1';
+  }
+  openModal('modal-subject');
+}
+function saveSubject() {
+  const id = document.getElementById('sub-edit-id').value;
+  const name = document.getElementById('sub-name').value.trim(); if (!name) return;
+  const payload = {
+    name, category: document.getElementById('sub-category').value,
+    coef: Number(document.getElementById('sub-coef').value) || 1,
+    grade: Number(document.getElementById('sub-grade').value) || 0,
+    hoursGoal: Number(document.getElementById('sub-hours-goal').value) || 20,
+    color: document.getElementById('sub-color').value
+  };
+  if (id) Object.assign(state.subjects.find(x => x.id === id), payload);
+  else state.subjects.push({ id: 's' + Date.now(), ...payload, chapters: [], proofs: [] });
+  saveState(); populateSelects(); closeModal('modal-subject'); renderSubjects();
+}
+function deleteSubject(id) { state.subjects = state.subjects.filter(s => s.id !== id); saveState(); populateSelects(); renderSubjects(); }
+function openSubjectDetail(id) {
+  activeSubjectDetailId = id;
+  const s = getSubject(id);
+  document.getElementById('det-title').textContent = s.name;
+  document.getElementById('det-color').style.background = s.color;
+  renderSubjectDetailContent(); openModal('modal-subject-detail');
+}
+function renderSubjectDetailContent() {
+  const s = state.subjects.find(x => x.id === activeSubjectDetailId); if (!s) return;
+  document.getElementById('det-chapters-list').innerHTML = (s.chapters || []).map(c => `
+    <div class="flex items-center justify-between surface-input rounded-xl px-3 py-2 text-xs gap-2">
+      <span class="truncate">${c.name}</span>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button onclick="cycleChapterStatus('${c.id}')" class="text-[10px] font-bold px-2 py-0.5 rounded-full ${c.status === 'Maîtrisé' ? 'bg-emeraldAcc/20 text-emeraldAcc' : c.status === 'En cours' ? 'bg-amberAcc/20 text-amberAcc' : 'bg-roseAcc/20 text-roseAcc'}">${c.status}</button>
+        <button onclick="deleteChapter('${c.id}')" class="text-slate-400 hover:text-roseAcc">×</button>
+      </div>
+    </div>`).join('') || `<p class="text-[11px] text-slate-500">Aucun chapitre.</p>`;
+
+  document.getElementById('det-proofs-list').innerHTML = (s.proofs || []).map(p => {
+    const days = Math.abs(daysFromToday(p.lastReview || isoDate(0)));
+    const nextIn = p.status === 'Maîtrisé' ? Math.max(0, 7 - days) : 0;
+    return `<div class="flex items-center justify-between surface-input rounded-xl px-3 py-2 text-xs gap-2">
+      <div class="min-w-0">
+        <p class="truncate font-medium">${p.name}</p>
+        <p class="text-[10px] text-slate-500 dark:text-slate-400">Prochaine révision : ${nextIn === 0 ? 'Aujourd\'hui' : 'dans ' + nextIn + 'j'}</p>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button onclick="cycleProofStatus('${p.id}')" class="text-[10px] font-bold px-2 py-0.5 rounded-full ${p.status === 'Maîtrisé' ? 'bg-emeraldAcc/20 text-emeraldAcc' : p.status === 'En cours' ? 'bg-indigoAcc/20 text-indigoAcc' : 'bg-amberAcc/20 text-amberAcc'}">${p.status}</button>
+        <button onclick="deleteProof('${p.id}')" class="text-slate-400 hover:text-roseAcc">×</button>
+      </div>
+    </div>`;
+  }).join('') || `<p class="text-[11px] text-slate-500">Aucune démonstration enregistrée.</p>`;
+}
+function addChapterToSubject() {
+  const inp = document.getElementById('det-new-chapter'); if (!inp.value.trim()) return;
+  state.subjects.find(x => x.id === activeSubjectDetailId).chapters.push({ id: 'c' + Date.now(), name: inp.value.trim(), status: 'À faire' });
+  inp.value = ''; saveState(); renderSubjectDetailContent(); renderSubjects();
+}
+function cycleChapterStatus(cid) {
+  const c = state.subjects.find(x => x.id === activeSubjectDetailId).chapters.find(x => x.id === cid);
+  const o = ['À faire', 'En cours', 'Maîtrisé']; c.status = o[(o.indexOf(c.status) + 1) % o.length];
+  saveState(); renderSubjectDetailContent(); renderSubjects();
+}
+function deleteChapter(cid) {
+  const s = state.subjects.find(x => x.id === activeSubjectDetailId);
+  s.chapters = s.chapters.filter(x => x.id !== cid); saveState(); renderSubjectDetailContent(); renderSubjects();
+}
+function addProofToSubject() {
+  const inp = document.getElementById('det-new-proof'); if (!inp.value.trim()) return;
+  state.subjects.find(x => x.id === activeSubjectDetailId).proofs.push({ id: 'p' + Date.now(), name: inp.value.trim(), status: 'À revoir', lastReview: isoDate(0) });
+  inp.value = ''; saveState(); renderSubjectDetailContent(); renderSubjects();
+}
+function cycleProofStatus(pid) {
+  const p = state.subjects.find(x => x.id === activeSubjectDetailId).proofs.find(x => x.id === pid);
+  const o = ['À revoir', 'En cours', 'Maîtrisé']; p.status = o[(o.indexOf(p.status) + 1) % o.length]; p.lastReview = isoDate(0);
+  saveState(); renderSubjectDetailContent(); renderSubjects();
+}
+function deleteProof(pid) {
+  const s = state.subjects.find(x => x.id === activeSubjectDetailId);
+  s.proofs = s.proofs.filter(x => x.id !== pid); saveState(); renderSubjectDetailContent(); renderSubjects();
+}
+
+// ===================== TAB 4: STATS (THEME-AWARE CHART.JS) =====================
+function renderStats() {
+  const isDark = document.documentElement.classList.contains('dark');
+  const tickColor = isDark ? '#94A3B8' : '#475569';
+  const gridColor = isDark ? 'rgba(255,255,255,0.07)' : 'rgba(15,23,42,0.08)';
+  const legendColor = isDark ? '#CBD5E1' : '#334155';
+
+  // Insights
+  const totalG = state.sessions.reduce((a, b) => a + b.grossSec, 0);
+  const totalN = state.sessions.reduce((a, b) => a + b.netSec, 0);
+  document.getElementById('insight-focus-ratio').textContent = totalG > 0 ? `${Math.round((totalN / totalG) * 100)}%` : '0%';
+
+  const hourMap = {}; state.sessions.forEach(s => { const h = s.hour ?? 8; hourMap[h] = (hourMap[h] || 0) + s.netSec; });
+  const pk = Object.entries(hourMap).sort((a, b) => b[1] - a[1])[0];
+  document.getElementById('insight-peak-hour').textContent = pk ? `${pk[0]}h - ${Number(pk[0]) + 2}h` : '--';
+
+  const subMap = {}; state.sessions.forEach(s => subMap[s.subjectId] = (subMap[s.subjectId] || 0) + s.netSec);
+  const topS = Object.entries(subMap).sort((a, b) => b[1] - a[1])[0];
+  document.getElementById('insight-top-subject').textContent = topS ? getSubject(topS[0]).name : '--';
+
+  // 1. Bar Chart
+  const bLabels = [], bGross = [], bNet = [];
+  for (let i = 6; i >= 0; i--) {
+    const d = isoDate(-i); bLabels.push(new Date(d).toLocaleDateString('fr-FR', { weekday: 'short' }));
+    const ds = state.sessions.filter(s => s.date === d);
+    bGross.push(Number((ds.reduce((a, b) => a + b.grossSec, 0) / 3600).toFixed(2)));
+    bNet.push(Number((ds.reduce((a, b) => a + b.netSec, 0) / 3600).toFixed(2)));
+  }
+  if (charts.bar) charts.bar.destroy();
+  charts.bar = new Chart(document.getElementById('chartBarGrossNet'), {
+    type: 'bar',
+    data: { labels: bLabels, datasets: [{ label: 'Total (h)', data: bGross, backgroundColor: 'rgba(99,102,241,0.75)', borderRadius: 6 }, { label: 'Réel Net (h)', data: bNet, backgroundColor: '#10B981', borderRadius: 6 }] },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: legendColor, font: { size: 10 } } } }, scales: { x: { grid: { display: false }, ticks: { color: tickColor } }, y: { beginAtZero: true, grid: { color: gridColor }, ticks: { color: tickColor } } } }
+  });
+
+  // 2. Doughnut
+  const sLabels = [], sData = [], sColors = [];
+  state.subjects.forEach(s => { const h = state.sessions.filter(x => x.subjectId === s.id).reduce((a, b) => a + b.netSec, 0) / 3600; if (h > 0) { sLabels.push(s.name.split(' (')[0]); sData.push(Number(h.toFixed(1))); sColors.push(s.color); } });
+  if (charts.doughnut) charts.doughnut.destroy();
+  charts.doughnut = new Chart(document.getElementById('chartDoughnutSubject'), {
+    type: 'doughnut',
+    data: { labels: sLabels, datasets: [{ data: sData, backgroundColor: sColors, borderWidth: 0 }] },
+    options: { responsive: true, maintainAspectRatio: false, cutout: '65%', plugins: { legend: { position: 'right', labels: { color: legendColor, font: { size: 10 }, boxWidth: 10 } } } }
+  });
+
+  // 3. Line Trend
+  const lLabels = [], lFocus = [], lHours = [];
+  for (let i = 13; i >= 0; i--) {
+    const d = isoDate(-i); lLabels.push(d.slice(5));
+    const ds = state.sessions.filter(s => s.date === d);
+    const g = ds.reduce((a, b) => a + b.grossSec, 0), n = ds.reduce((a, b) => a + b.netSec, 0);
+    lFocus.push(g > 0 ? Math.round((n / g) * 100) : null);
+    lHours.push(Number((n / 3600).toFixed(2)));
+  }
+  if (charts.line) charts.line.destroy();
+  charts.line = new Chart(document.getElementById('chartLineTrend'), {
+    type: 'line',
+    data: { labels: lLabels, datasets: [{ label: 'Focus %', data: lFocus, borderColor: '#10B981', backgroundColor: 'rgba(16,185,129,0.14)', fill: true, tension: 0.35, spanGaps: true, yAxisID: 'y' }, { label: 'Heures nettes', data: lHours, borderColor: '#6366F1', borderDash: [4, 4], tension: 0.35, yAxisID: 'y1' }] },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: legendColor, font: { size: 10 } } } }, scales: { x: { grid: { display: false }, ticks: { color: tickColor, font: { size: 9 } } }, y: { min: 0, max: 100, position: 'left', grid: { color: gridColor }, ticks: { color: '#10B981' } }, y1: { min: 0, position: 'right', grid: { display: false }, ticks: { color: '#6366F1' } } } }
+  });
+
+  // 4. Radar
+  if (charts.radar) charts.radar.destroy();
+  charts.radar = new Chart(document.getElementById('chartRadarBalance'), {
+    type: 'radar',
+    data: { labels: state.subjects.map(s => s.name.split(' (')[0]), datasets: [{ label: 'Maîtrise %', data: state.subjects.map(s => s.grade), borderColor: '#8B5CF6', backgroundColor: 'rgba(139,92,246,0.22)', borderWidth: 2 }] },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { r: { min: 0, max: 100, grid: { color: gridColor }, angleLines: { color: gridColor }, pointLabels: { color: legendColor, font: { size: 10 } }, ticks: { display: false } } } }
+  });
+
+  // 5. Polar Area (Distractions)
+  const dTypes = ['Téléphone', 'Pensées', 'Environnement', 'Fatigue'];
+  const dCounts = dTypes.map(t => state.sessions.reduce((acc, s) => acc + (s.reasons || []).filter(r => r === t).length, 0));
+  if (charts.polar) charts.polar.destroy();
+  charts.polar = new Chart(document.getElementById('chartPolarDist'), {
+    type: 'polarArea',
+    data: { labels: dTypes, datasets: [{ data: dCounts, backgroundColor: ['rgba(244,63,94,0.75)', 'rgba(139,92,246,0.75)', 'rgba(6,182,212,0.75)', 'rgba(245,158,11,0.75)'], borderWidth: 0 }] },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom', labels: { color: legendColor, font: { size: 10 } } } }, scales: { r: { grid: { color: gridColor }, ticks: { display: false } } } }
+  });
+
+  // Heatmap 12 weeks
+  let hm = '';
+  for (let i = 83; i >= 0; i--) {
+    const d = isoDate(-i);
+    const hrs = state.sessions.filter(s => s.date === d).reduce((a, b) => a + b.netSec, 0) / 3600;
+    const c = hrs === 0 ? 'bg-slate-200 dark:bg-white/10' : hrs < 2 ? 'bg-emeraldAcc/30' : hrs < 5 ? 'bg-emeraldAcc/60' : 'bg-emeraldAcc';
+    hm += `<div title="${d}: ${hrs.toFixed(1)}h" class="w-3.5 h-3.5 rounded-sm ${c}"></div>`;
+  }
+  document.getElementById('heatmap-container').innerHTML = hm;
+}
+
+// ===================== TAB 5: JOURNAL & DATA =====================
+function setJournalMood(m) {
+  currentMood = m;
+  document.querySelectorAll('.mood-btn').forEach(btn => {
+    btn.className = Number(btn.dataset.mood) === m ? 'mood-btn py-2 rounded-xl bg-emeraldAcc/20 border border-emeraldAcc text-base scale-105 transition' : 'mood-btn py-2 rounded-xl surface-input text-base';
+  });
+}
+function loadJournalEntry() {
+  const inp = document.getElementById('journal-date'); if (!inp.value) inp.value = isoDate(0);
+  const d = inp.value;
+  const ds = state.sessions.filter(s => s.date === d);
+  const g = ds.reduce((a, b) => a + b.grossSec, 0), n = ds.reduce((a, b) => a + b.netSec, 0);
+  document.getElementById('j-snap-hours').textContent = fmtHM(n);
+  document.getElementById('j-snap-focus').textContent = g > 0 ? `${Math.round((n / g) * 100)}%` : '0%';
+  document.getElementById('j-snap-sessions').textContent = ds.length;
+
+  const e = (state.journal || {})[d] || { mood: 4, energy: 8, reflection: '', learned: '', mistakes: '', nextPriority: '' };
+  setJournalMood(e.mood || 4);
+  document.getElementById('j-energy').value = e.energy || 8;
+  document.getElementById('j-energy-val').textContent = (e.energy || 8) + '/10';
+  document.getElementById('j-reflection').value = e.reflection || '';
+  document.getElementById('j-learned').value = e.learned || '';
+  document.getElementById('j-mistakes').value = e.mistakes || '';
+  document.getElementById('j-next-priority').value = e.nextPriority || '';
+}
+function saveJournalEntry() {
+  const d = document.getElementById('journal-date').value || isoDate(0);
+  if (!state.journal) state.journal = {};
+  state.journal[d] = {
+    mood: currentMood, energy: Number(document.getElementById('j-energy').value),
+    reflection: document.getElementById('j-reflection').value.trim(),
+    learned: document.getElementById('j-learned').value.trim(),
+    mistakes: document.getElementById('j-mistakes').value.trim(),
+    nextPriority: document.getElementById('j-next-priority').value.trim()
+  };
+  saveState(); showToast('Journal sauvegardé !');
+}
+function renderHistory() {
+  const f = document.getElementById('history-filter').value || 'all';
+  const list = state.sessions.filter(s => f === 'all' || s.subjectId === f);
+  document.getElementById('history-list').innerHTML = list.map(s => {
+    const sub = getSubject(s.subjectId);
+    const rate = s.grossSec > 0 ? Math.round((s.netSec / s.grossSec) * 100) : 100;
+    return `<div class="surface-input rounded-xl p-3 flex items-start justify-between gap-2">
+      <div class="min-w-0">
+        <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${sub.color}"></span><p class="text-xs font-bold truncate">${sub.name} ${s.chapter ? '• ' + s.chapter : ''}</p></div>
+        <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">${s.date} — Net: <strong class="text-emeraldAcc font-mono">${fmtHM(s.netSec)}</strong> / Brut: ${fmtHM(s.grossSec)} (${rate}%) • ${s.rating || 4}/5</p>
+        ${s.takeaways ? `<p class="text-[11px] italic mt-1">"${s.takeaways}"</p>` : ''}
+      </div>
+      <button onclick="deleteSession('${s.id}')" class="text-slate-400 hover:text-roseAcc text-sm px-1">×</button>
+    </div>`;
+  }).join('') || `<p class="text-xs text-slate-500 text-center py-4">Aucune session.</p>`;
+}
+function deleteSession(id) { state.sessions = state.sessions.filter(s => s.id !== id); saveState(); renderHistory(); renderHome(); }
+function exportData() {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }));
+  a.download = `focus-cracker-backup-${isoDate(0)}.json`; a.click(); showToast('Sauvegarde exportée');
+}
+function importData(e) {
+  const file = e.target.files[0]; if (!file) return;
+  const r = new FileReader();
+  r.onload = ev => {
+    try {
+      const p = JSON.parse(ev.target.result);
+      if (p.subjects && p.sessions) { state = p; saveState(); populateSelects(); renderHome(); renderSubjects(); renderHistory(); loadJournalEntry(); showToast('Données importées !'); }
+    } catch (err) { showToast('Fichier invalide'); }
+  };
+  r.readAsText(file);
+}
+function resetDemoData() {
+  state = getDefaultData(); saveState(); populateSelects(); renderHome(); renderSubjects(); renderHistory(); loadJournalEntry(); showToast('Données démo réinitialisées');
+}
+
+// ===================== INIT =====================
+window.addEventListener('DOMContentLoaded', () => {
+  const savedTheme = localStorage.getItem(THEME_KEY) || 'dark';
+  applyTheme(savedTheme);
+  populateSelects();
+  renderHome();
+  lucide.createIcons();
+});
+</script>
+</body>
+</html>

@@ -1,18 +1,21 @@
+
 {
+  "id": "./",
   "name": "Focus Cracker Pro Ultimate",
   "short_name": "FocusCracker",
+  "description": "Application de productivité et de suivi des études.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#0b0f17",
   "theme_color": "#0b0f17",
   "icons": [
     {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%230b0f17'/%3E%3Ccircle cx='96' cy='96' r='54' fill='none' stroke='%236366f1' stroke-width='14'/%3E%3Ccircle cx='96' cy='96' r='16' fill='%23c6f432'/%3E%3C/svg%3E",
-      "sizes": "192x192",
+      "src": "./icon.svg",
+      "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
     }
   ]
 }
-
